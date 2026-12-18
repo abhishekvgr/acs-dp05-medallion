@@ -53,7 +53,13 @@ def iso(ts: datetime) -> str:
 
 
 def parse_iso(value: str) -> datetime:
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    """Parse ISO-8601; timestamps without an offset are UTC.
+
+    Fabric's job API returns e.g. "2026-12-18T06:30:22.85" (UTC, no 'Z');
+    treating that as local time silently shifts every duration window.
+    """
+    ts = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return ts if ts.tzinfo else ts.replace(tzinfo=timezone.utc)
 
 
 def append_rows(log: str, rows: Iterable[Mapping]) -> None:
