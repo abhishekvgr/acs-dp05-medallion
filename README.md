@@ -1,6 +1,6 @@
-# ACS DP05 medallion: one dataset, three data stacks
+# Medallion pipeline compared: Airflow + dbt vs Databricks vs Microsoft Fabric
 
-The same ETL/ELT built three ways, **Airflow + dbt (Postgres)**, **Databricks** and **Microsoft Fabric**. It turns U.S. Census **DP05 (ACS Demographic & Housing Estimates)** into bronze → silver → gold layers.
+One medallion pipeline built three ways, on **Airflow + dbt (Postgres)**, **Databricks** and **Microsoft Fabric**. Each one turns the U.S. Census demographic and housing estimates (DP05) into bronze → silver → gold layers.
 - All three Gold layers are **identical**, verified row by row.
 - Every stack was deployed and run for real, with build, deploy and run times measured.
 - A Power BI report (Direct Lake on Fabric) presents the analysis and the benchmarks.
