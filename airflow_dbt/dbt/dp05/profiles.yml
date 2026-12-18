@@ -1,0 +1,25 @@
+# Checked in on purpose: there are no secrets here, only env_var() lookups with
+# local-dev defaults that match docker-compose.yml.
+dp05:
+  target: dev
+  outputs:
+    # From your laptop, against the compose warehouse published on :5433.
+    dev:
+      type: postgres
+      host: "{{ env_var('DP05_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('DP05_PG_PORT', '5433') | int }}"
+      user: "{{ env_var('DP05_PG_USER', 'dp05') }}"
+      password: "{{ env_var('DP05_PG_PASSWORD', 'dp05') }}"
+      dbname: "{{ env_var('DP05_PG_DB', 'dp05_warehouse') }}"
+      schema: public
+      threads: 4
+    # Inside the Airflow containers; compose injects the DP05_PG_* variables.
+    docker:
+      type: postgres
+      host: "{{ env_var('DP05_PG_HOST') }}"
+      port: "{{ env_var('DP05_PG_PORT') | int }}"
+      user: "{{ env_var('DP05_PG_USER') }}"
+      password: "{{ env_var('DP05_PG_PASSWORD') }}"
+      dbname: "{{ env_var('DP05_PG_DB') }}"
+      schema: public
+      threads: 4

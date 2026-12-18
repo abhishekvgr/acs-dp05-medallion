@@ -1,0 +1,51 @@
+name: dp05
+version: "1.0.0"
+config-version: 2
+profile: dp05
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+# The measure catalog is shared with the Fabric and Databricks projects, so it
+# lives at repo level (source/reference) rather than being copied in here.
+seed-paths: ["seeds", "../../../source/reference"]
+target-path: target
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # Add a vintage here (and a matching bronze table) to extend the time series.
+  dp05_survey_years: [2023, 2024, 2025]
+
+models:
+  dp05:
+    +persist_docs:
+      relation: true
+      columns: true
+    silver:
+      +schema: silver
+      staging:
+        +materialized: view
+      intermediate:
+        +materialized: view
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
+      intermediate:
+        +materialized: ephemeral
+
+seeds:
+  dp05:
+    +schema: silver
+    dp05_measure_catalog:
+      +column_types:
+        hierarchy_level: smallint
+        age_min: smallint
+        age_max: smallint
+        sort_order: integer
+        first_available_year: smallint
+    geography_codes:
+      +column_types:
+        geo_id: varchar(20)
+        summary_level: varchar(3)

@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      Raw ACS 1-year DP05 exports, loaded by the Airflow `load_bronze` task.
+      One table per vintage; every value column is TEXT exactly as published.
+    schema: bronze
+    loaded_at_field: ingested_at
+    freshness:
+      # Census releases 1-year data once a year (September). Warn if the load
+      # itself is stale, which usually means the DAG is paused.
+      warn_after: {count: 400, period: day}
+    tables:
+      - name: dp05_acs1y_2023
+        description: ACS 1-year 2023 (ACSDP1Y2023). Pre-2024 layout, no detailed White/Black groups.
+      - name: dp05_acs1y_2024
+        description: ACS 1-year 2024 (ACSDP1Y2024). First vintage with detailed White/Black race groups.
+      - name: dp05_acs1y_2025
+        description: ACS 1-year 2025 (ACSDP1Y2025).

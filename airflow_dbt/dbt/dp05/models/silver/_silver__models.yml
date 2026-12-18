@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: stg_dp05__rows
+    description: All bronze vintages unioned. One row per sheet row, values still text.
+    columns:
+      - name: indent_level
+        description: Excel cell indent (0-4). The only carrier of the row hierarchy.
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 4
+
+  - name: int_dp05__label_paths
+    description: Rows with their full ancestor path rebuilt from indentation.
+    columns:
+      - name: label_path
+        description: "' > '-joined ancestor labels, e.g. 'SEX AND AGE > Total population > Male'."
+        data_tests: [not_null]
+
+  - name: dim_survey_year
+    description: One row per ACS vintage, with lineage and comparability flags.
+    columns:
+      - name: survey_year
+        data_tests: [unique, not_null]
+      - name: has_detailed_white_black_groups
+        description: True from 2024, when detailed White/Black groups were first tabulated.
+
+  - name: dim_geography
+    description: Geographies keyed by Census GEO_ID. Nation only for this dataset.
+    columns:
+      - name: geo_id
+        data_tests: [unique, not_null]
+
+  - name: dim_measure
+    description: >
+      One row per DP05 measure, from source/reference/dp05_measure_catalog.csv.
+      analytic_group drives every Gold model (age_band, ethnicity_exclusive, ...).
+    columns:
+      - name: measure_code
+        data_tests: [unique, not_null]
+      - name: label_path
+        data_tests: [unique, not_null]
+      - name: measure_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['count', 'ratio', 'median']
+      - name: parent_measure_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_measure')
+                field: measure_code
+
+  - name: fact_dp05_estimate
+    description: >
+      Typed DP05 estimates. Grain = survey_year x geo_id x measure_code.
+      MOE is the published 90% margin of error; controlled estimates (*****) get MOE 0.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [survey_year, geo_id, measure_code]
+    columns:
+      - name: survey_year
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_survey_year')
+                field: survey_year
+      - name: geo_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_geography')
+                field: geo_id
+      - name: measure_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_measure')
+                field: measure_code
+      - name: estimate
+        description: Point estimate. Never NULL at the national level.
+        data_tests: [not_null]
+      - name: moe
+        data_tests: [not_null]
+      - name: cv_pct
+        description: Coefficient of variation in percent (SE / estimate * 100).
