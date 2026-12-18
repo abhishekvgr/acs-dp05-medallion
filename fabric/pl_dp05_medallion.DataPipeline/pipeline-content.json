@@ -1,0 +1,121 @@
+{
+  "properties": {
+    "description": "ACS DP05 medallion: bronze -> silver -> gold -> export. One notebook activity per layer so run history shows per-layer durations.",
+    "activities": [
+      {
+        "name": "bronze",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "{{NB_01_BRONZE_INGEST_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "parameters": {
+            "survey_years": {
+              "value": {
+                "value": "@pipeline().parameters.survey_years",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "{{NB_02_SILVER_MODEL_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "parameters": {
+            "survey_years": {
+              "value": {
+                "value": "@pipeline().parameters.survey_years",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "{{NB_03_GOLD_ANALYTICS_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}"
+        }
+      },
+      {
+        "name": "export",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "{{NB_04_EXPORT_GOLD_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}"
+        }
+      }
+    ],
+    "parameters": {
+      "survey_years": {
+        "type": "string",
+        "defaultValue": "2023,2024,2025"
+      }
+    },
+    "annotations": [
+      "acs",
+      "dp05",
+      "medallion"
+    ]
+  }
+}
