@@ -1,0 +1,68 @@
+# CI for the parts that can run without a cloud workspace:
+#   * parser unit tests
+#   * vendored parser copies haven't drifted
+#   * measure catalog still matches the source workbooks
+#   * full dbt build (bronze load + silver + gold + tests) on a Postgres service
+#   * gold output still matches the committed reference (tests/expected_gold)
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: dp05
+          POSTGRES_PASSWORD: dp05
+          POSTGRES_DB: dp05_warehouse
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dp05"
+          --health-interval 5s --health-retries 10
+    env:
+      DP05_PG_HOST: localhost
+      DP05_PG_PORT: "5433"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install openpyxl==3.1.5 pandas pyyaml pytest psycopg2-binary dbt-core==1.12.8 dbt-postgres==1.11.0
+      - name: Parser tests
+        run: pytest -q tests
+      - name: Vendored parser copies are identical
+        run: |
+          cmp airflow_dbt/include/ingestion/dp05_excel_parser.py databricks/src/common/dp05_excel_parser.py
+          cmp airflow_dbt/include/ingestion/dp05_excel_parser.py fabric/code/dp05_excel_parser.py
+      - name: Measure catalog is up to date
+        run: |
+          python scripts/build_measure_catalog.py
+          git diff --exit-code source/reference/dp05_measure_catalog.csv
+      - name: Load bronze
+        run: |
+          psql postgresql://dp05:dp05@localhost:5433/dp05_warehouse -f airflow_dbt/docker/warehouse-init/01_schemas.sql
+          python airflow_dbt/include/ingestion/load_bronze.py --dsn postgresql://dp05:dp05@localhost:5433/dp05_warehouse
+      - name: dbt build (silver + gold + tests)
+        working-directory: airflow_dbt/dbt/dp05
+        run: dbt build --target dev
+      - name: Gold matches reference
+        run: |
+          mkdir -p /tmp/gold
+          python - <<'PY'
+          import yaml, psycopg2
+          c = yaml.safe_load(open("contracts/gold_contract.yml"))
+          conn = psycopg2.connect("postgresql://dp05:dp05@localhost:5433/dp05_warehouse")
+          cur = conn.cursor()
+          for t, spec in c["tables"].items():
+              cols = ", ".join(x["name"] for x in spec["columns"])
+              with open(f"/tmp/gold/{t}.csv", "w") as fh:
+                  cur.copy_expert(f"copy (select {cols} from gold.{t} order by {', '.join(spec['keys'])}) to stdout with (format csv, header true)", fh)
+          PY
+          python scripts/compare_gold_outputs.py tests/expected_gold /tmp/gold
