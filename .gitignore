@@ -9,6 +9,8 @@ airflow_dbt/dbt/dp05/target/
 airflow_dbt/dbt/dp05/logs/
 airflow_dbt/dbt/dp05/dbt_packages/
 airflow_dbt/dbt/dp05/.user.yml
+# dbt stages seeds that live outside the project (../../../source/reference) here
+airflow_dbt/dbt/dp05/source/
 
 # Local env / secrets
 .env
