@@ -1,0 +1,142 @@
+# Local Airflow 3 + dbt + Postgres stack for the DP05 medallion pipeline.
+#
+#   docker compose up -d --build        # first run builds the image (~2-3 min)
+#   open http://localhost:8080           # admin / admin (local dev only)
+#   psql postgresql://dp05:dp05@localhost:5433/dp05_warehouse
+#
+# Two Postgres instances on purpose: Airflow's metadata DB and the analytics
+# warehouse have different lifecycles. Wiping Airflow history should never
+# touch the warehouse, and vice versa.
+
+x-airflow-common: &airflow-common
+  build: .
+  image: acs-dp05-airflow:3.4.1
+  user: "${AIRFLOW_UID:-50000}:0"
+  env_file:
+    - path: .env
+      required: false
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres-airflow:5432/airflow
+    # Airflow 3: workers talk to the Task Execution API instead of the DB.
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:-change-me-local-dev-only}
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "${AIRFLOW_ADMIN_USER:-admin}:admin"
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/config/simple_auth_passwords.json
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    # Warehouse connection, consumed by PostgresHook(postgres_conn_id="dp05_warehouse").
+    AIRFLOW_CONN_DP05_WAREHOUSE: postgresql://${WAREHOUSE_USER:-dp05}:${WAREHOUSE_PASSWORD:-dp05}@postgres-warehouse:5432/${WAREHOUSE_DB:-dp05_warehouse}
+    # dbt reads these through env_var() in profiles.yml (target: docker).
+    DP05_PG_HOST: postgres-warehouse
+    DP05_PG_PORT: "5432"
+    DP05_PG_USER: ${WAREHOUSE_USER:-dp05}
+    DP05_PG_PASSWORD: ${WAREHOUSE_PASSWORD:-dp05}
+    DP05_PG_DB: ${WAREHOUSE_DB:-dp05_warehouse}
+    DP05_SOURCE_DIR: /opt/source/raw
+    DP05_GOLD_EXPORT_DIR: /opt/airflow/output/gold
+    PYTHONPATH: /opt/airflow/include/ingestion
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./include:/opt/airflow/include
+    - ./dbt:/opt/airflow/dbt
+    - ./config:/opt/airflow/config
+    - ./output:/opt/airflow/output
+    # Mounted at /opt/source so the dbt project's relative seed path
+    # (../../../source/reference) resolves identically on host and in-container.
+    - ../source:/opt/source:ro
+    - ../contracts:/opt/contracts:ro
+    - airflow-logs:/opt/airflow/logs
+  depends_on: &airflow-depends
+    postgres-airflow:
+      condition: service_healthy
+    postgres-warehouse:
+      condition: service_healthy
+
+services:
+  postgres-airflow:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow-metadata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  postgres-warehouse:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${WAREHOUSE_USER:-dp05}
+      POSTGRES_PASSWORD: ${WAREHOUSE_PASSWORD:-dp05}
+      POSTGRES_DB: ${WAREHOUSE_DB:-dp05_warehouse}
+    ports:
+      - "${WAREHOUSE_HOST_PORT:-5433}:5432"
+    volumes:
+      - warehouse-data:/var/lib/postgresql/data
+      - ./docker/warehouse-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${WAREHOUSE_USER:-dp05}", "-d", "${WAREHOUSE_DB:-dp05_warehouse}"]
+      interval: 5s
+      retries: 10
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command: -c "airflow db migrate"
+    restart: "no"
+
+  airflow-apiserver:
+    <<: *airflow-common
+    command: api-server
+    ports:
+      - "${AIRFLOW_HOST_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-dag-processor:
+    <<: *airflow-common
+    command: dag-processor
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+
+  # Optional: docker compose --profile tools up -d pgadmin
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    profiles: ["tools"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+
+volumes:
+  airflow-metadata:
+  airflow-logs:
+  warehouse-data:

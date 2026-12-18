@@ -1,0 +1,2 @@
+# Installed into Airflow's interpreter (not the dbt venv).
+openpyxl==3.1.5
