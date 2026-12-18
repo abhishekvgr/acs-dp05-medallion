@@ -25,3 +25,61 @@ airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compar
 airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_detailed_origin_growth: 0 differences vs expected_gold
 airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_sex_ratio_trend: 0 differences vs expected_gold
 airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_voting_age_citizen_trend: 0 differences vs expected_gold
+databricks,run,gold,0,first_deploy,2026-12-18T05:58:48.560Z,2026-12-18T05:59:28.616Z,40.06,,platform_api,success,run_id=859991893171789; queue_s=0.0; setup_s=2.0; exec_s=37.0; first-ever run on a new catalog (creates catalog/schemas/volumes)
+databricks,run,setup,0,first_deploy,2026-12-18T05:57:00.189Z,2026-12-18T05:57:21.425Z,21.24,,platform_api,success,run_id=859991893171789; queue_s=0.0; setup_s=3.0; exec_s=18.0; first-ever run on a new catalog (creates catalog/schemas/volumes)
+databricks,run,silver,0,first_deploy,2026-12-18T05:58:00.101Z,2026-12-18T05:58:48.207Z,48.11,,platform_api,success,run_id=859991893171789; queue_s=0.0; setup_s=2.0; exec_s=46.0; first-ever run on a new catalog (creates catalog/schemas/volumes)
+databricks,run,bronze,0,first_deploy,2026-12-18T05:57:21.789Z,2026-12-18T05:57:59.744Z,37.95,,platform_api,success,run_id=859991893171789; queue_s=0.0; setup_s=2.0; exec_s=35.0; first-ever run on a new catalog (creates catalog/schemas/volumes)
+databricks,run,export,0,first_deploy,2026-12-18T05:59:29.001Z,2026-12-18T05:59:44.878Z,15.88,,platform_api,success,run_id=859991893171789; queue_s=0.0; setup_s=2.0; exec_s=13.0; first-ever run on a new catalog (creates catalog/schemas/volumes)
+databricks,run,end_to_end,0,first_deploy,2026-12-18T05:57:00.164Z,2026-12-18T05:59:45.262Z,165.1,,platform_api,success,run_id=859991893171789; first-ever run on a new catalog (creates catalog/schemas/volumes)
+databricks,run,gold,1,cold,2026-12-18T06:18:13.403Z,2026-12-18T06:18:54.143Z,40.74,,platform_api,success,run_id=1099869612711707; queue_s=0.0; setup_s=1.0; exec_s=39.0
+databricks,run,setup,1,cold,2026-12-18T06:16:25.398Z,2026-12-18T06:16:47.267Z,21.87,,platform_api,success,run_id=1099869612711707; queue_s=0.0; setup_s=3.0; exec_s=18.0
+databricks,run,silver,1,cold,2026-12-18T06:17:25.071Z,2026-12-18T06:18:13.059Z,47.99,,platform_api,success,run_id=1099869612711707; queue_s=0.0; setup_s=1.0; exec_s=46.0
+databricks,run,bronze,1,cold,2026-12-18T06:16:47.643Z,2026-12-18T06:17:24.708Z,37.06,,platform_api,success,run_id=1099869612711707; queue_s=0.0; setup_s=2.0; exec_s=34.0
+databricks,run,export,1,cold,2026-12-18T06:18:54.530Z,2026-12-18T06:19:08.173Z,13.64,,platform_api,success,run_id=1099869612711707; queue_s=0.0; setup_s=1.0; exec_s=12.0
+databricks,run,end_to_end,1,cold,2026-12-18T06:16:25.357Z,2026-12-18T06:19:08.540Z,163.18,,platform_api,success,run_id=1099869612711707
+databricks,run,gold,2,warm,2026-12-18T06:20:31.418Z,2026-12-18T06:21:04.979Z,33.56,,platform_api,success,run_id=761458780853214; queue_s=0.0; setup_s=1.0; exec_s=32.0
+databricks,run,setup,2,warm,2026-12-18T06:19:17.932Z,2026-12-18T06:19:29.118Z,11.19,,platform_api,success,run_id=761458780853214; queue_s=0.0; setup_s=2.0; exec_s=9.0
+databricks,run,silver,2,warm,2026-12-18T06:19:57.422Z,2026-12-18T06:20:31.058Z,33.64,,platform_api,success,run_id=761458780853214; queue_s=0.0; setup_s=1.0; exec_s=32.0
+databricks,run,bronze,2,warm,2026-12-18T06:19:29.478Z,2026-12-18T06:19:57.056Z,27.58,,platform_api,success,run_id=761458780853214; queue_s=0.0; setup_s=1.0; exec_s=26.0
+databricks,run,export,2,warm,2026-12-18T06:21:05.400Z,2026-12-18T06:21:18.288Z,12.89,,platform_api,success,run_id=761458780853214; queue_s=0.0; setup_s=2.0; exec_s=10.0
+databricks,run,end_to_end,2,warm,2026-12-18T06:19:17.898Z,2026-12-18T06:21:18.687Z,120.79,,platform_api,success,run_id=761458780853214
+databricks,run,gold,3,warm,2026-12-18T06:22:34.411Z,2026-12-18T06:23:05.057Z,30.65,,platform_api,success,run_id=982534142688253; queue_s=0.0; setup_s=1.0; exec_s=29.0
+databricks,run,setup,3,warm,2026-12-18T06:21:23.970Z,2026-12-18T06:21:36.462Z,12.49,,platform_api,success,run_id=982534142688253; queue_s=0.0; setup_s=2.0; exec_s=10.0
+databricks,run,silver,3,warm,2026-12-18T06:22:02.411Z,2026-12-18T06:22:34.024Z,31.61,,platform_api,success,run_id=982534142688253; queue_s=0.0; setup_s=1.0; exec_s=30.0
+databricks,run,bronze,3,warm,2026-12-18T06:21:36.867Z,2026-12-18T06:22:02.053Z,25.19,,platform_api,success,run_id=982534142688253; queue_s=0.0; setup_s=1.0; exec_s=24.0
+databricks,run,export,3,warm,2026-12-18T06:23:05.491Z,2026-12-18T06:23:18.058Z,12.57,,platform_api,success,run_id=982534142688253; queue_s=0.0; setup_s=1.0; exec_s=11.0
+databricks,run,end_to_end,3,warm,2026-12-18T06:21:23.933Z,2026-12-18T06:23:18.465Z,114.53,,platform_api,success,run_id=982534142688253
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_kpi_scorecard: 0 differences vs expected_gold
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_population_housing_trend: 0 differences vs expected_gold
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_age_structure_trend: 0 differences vs expected_gold
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_race_ethnicity_trend: 0 differences vs expected_gold
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_diversity_index_trend: 0 differences vs expected_gold
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_detailed_origin_growth: 0 differences vs expected_gold
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_sex_ratio_trend: 0 differences vs expected_gold
+databricks,run,gold_parity,,,2026-12-18T06:23:25Z,2026-12-18T06:23:25Z,,,compare_gold_outputs,pass,gold_voting_age_citizen_trend: 0 differences vs expected_gold
+fabric,run,bronze,0,first_deploy,2026-12-18T06:30:32.654Z,2026-12-18T06:32:05.351Z,92.7,,platform_api,success,job_instance_id=20dafefd-7072-4d14-8385-57fb2321cd72
+fabric,run,silver,0,first_deploy,2026-12-18T06:32:08.099Z,2026-12-18T06:33:30.296Z,82.2,,platform_api,failed,job_instance_id=20dafefd-7072-4d14-8385-57fb2321cd72
+fabric,run,end_to_end,0,first_deploy,2026-12-18T06:30:22.852Z,2026-12-18T06:33:33.653Z,190.8,,platform_api,failed,"job_instance_id=20dafefd-7072-4d14-8385-57fb2321cd72; failure={'requestId': '00f2e30d-7015-414d-9b28-dc560f522285', 'errorCode': '2451', 'message': 'Operation on target silver failed: Notebook execution failed at Notebook service with http status code - \'200\', please check the Run logs on Notebook, additional details - \'{""errorCode"":""200"",""errorName"":""Py4JJavaError"",""errorValue"":""An error occurred while calling o6197.csv.\\n: Operation failed: \\""Bad Request\\"", 400, HEAD, http://onelake.dfs.fabric.microsoft.com/8e61f318-6454-4e6f-a3d4-e500eb469478/lh_dp05_bronze.Lakehouse/Files/reference/dp05_measure_catalog.csv?upn=false&action=getStatus&timeout=90s, rId: \\n\\tat org.apache.hadoop.fs.azurebfs.services.AbfsRestOperation.completeExecute(AbfsRestOperation.java:373)\\n\\tat org.apache.hadoop.fs.azurebfs.services.AbfsRestOperation.lambda$execute$0(AbfsRestOperation.java:308)\\n\\tat org.apache.hadoop.fs.statistics.impl.IOStatisticsBinding.measureDurationOfInvocation(IOStatisticsBinding.java:494)\\n\\tat org.apache.hadoop.fs.statistics.impl.IOStatisticsBinding.trackDurationOfInvocation(IOStatisticsBinding.java:465)\\n\\tat org.apache.hadoop.fs.azurebfs.services.AbfsRestO', 'isRetriable': False}"
+fabric,run,bronze,1,cold,2026-12-18T06:49:52.015Z,2026-12-18T06:50:56.523Z,64.51,,platform_api,success,job_instance_id=f2c39e19-9aff-4713-8d65-c40d61b77ba1
+fabric,run,silver,1,cold,2026-12-18T06:50:58.293Z,2026-12-18T06:53:02.675Z,124.38,,platform_api,success,job_instance_id=f2c39e19-9aff-4713-8d65-c40d61b77ba1
+fabric,run,gold,1,cold,2026-12-18T06:53:04.328Z,2026-12-18T06:56:10.360Z,186.03,,platform_api,success,job_instance_id=f2c39e19-9aff-4713-8d65-c40d61b77ba1
+fabric,run,export,1,cold,2026-12-18T06:56:11.735Z,2026-12-18T06:58:48.864Z,157.13,,platform_api,success,job_instance_id=f2c39e19-9aff-4713-8d65-c40d61b77ba1
+fabric,run,end_to_end,1,cold,2026-12-18T06:49:46.021Z,2026-12-18T06:58:50.803Z,544.78,,platform_api,success,job_instance_id=f2c39e19-9aff-4713-8d65-c40d61b77ba1
+fabric,run,bronze,2,warm,2026-12-18T06:59:10.499Z,2026-12-18T06:59:59.292Z,48.79,,platform_api,success,job_instance_id=d2638d9a-e970-449f-aa2f-b2442ea2146c
+fabric,run,silver,2,warm,2026-12-18T07:00:01.004Z,2026-12-18T07:03:38.152Z,217.15,,platform_api,success,job_instance_id=d2638d9a-e970-449f-aa2f-b2442ea2146c
+fabric,run,gold,2,warm,2026-12-18T07:03:46.215Z,2026-12-18T07:05:52.907Z,126.69,,platform_api,success,job_instance_id=d2638d9a-e970-449f-aa2f-b2442ea2146c
+fabric,run,export,2,warm,2026-12-18T07:06:02.495Z,2026-12-18T07:06:53.172Z,50.68,,platform_api,success,job_instance_id=d2638d9a-e970-449f-aa2f-b2442ea2146c
+fabric,run,end_to_end,2,warm,2026-12-18T06:59:04.372Z,2026-12-18T07:06:57.520Z,473.15,,platform_api,success,job_instance_id=d2638d9a-e970-449f-aa2f-b2442ea2146c
+fabric,run,bronze,3,warm,2026-12-18T07:07:11.153Z,2026-12-18T07:08:15.503Z,64.35,,platform_api,success,job_instance_id=673c4a23-a2e6-4039-9e7b-cf9ab1572da4
+fabric,run,silver,3,warm,2026-12-18T07:08:17.027Z,2026-12-18T07:11:22.100Z,185.07,,platform_api,success,job_instance_id=673c4a23-a2e6-4039-9e7b-cf9ab1572da4
+fabric,run,gold,3,warm,2026-12-18T07:11:23.444Z,2026-12-18T07:14:43.569Z,200.13,,platform_api,success,job_instance_id=673c4a23-a2e6-4039-9e7b-cf9ab1572da4
+fabric,run,export,3,warm,2026-12-18T07:14:45.163Z,2026-12-18T07:16:20.581Z,95.42,,platform_api,success,job_instance_id=673c4a23-a2e6-4039-9e7b-cf9ab1572da4
+fabric,run,end_to_end,3,warm,2026-12-18T07:07:04.780Z,2026-12-18T07:16:22.320Z,557.54,,platform_api,success,job_instance_id=673c4a23-a2e6-4039-9e7b-cf9ab1572da4
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_kpi_scorecard: 0 differences vs expected_gold
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_population_housing_trend: 0 differences vs expected_gold
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_age_structure_trend: 0 differences vs expected_gold
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_race_ethnicity_trend: 0 differences vs expected_gold
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_diversity_index_trend: 0 differences vs expected_gold
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_detailed_origin_growth: 0 differences vs expected_gold
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_sex_ratio_trend: 0 differences vs expected_gold
+fabric,run,gold_parity,,,2026-12-18T07:16:58Z,2026-12-18T07:16:58Z,,,compare_gold_outputs,pass,gold_voting_age_citizen_trend: 0 differences vs expected_gold

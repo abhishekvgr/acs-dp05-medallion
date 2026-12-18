@@ -1,3 +1,36 @@
 stack,phase,step,run_number,run_type,started_at,ended_at,duration_sec,rows_processed,source,status,notes
 airflow_dbt,deploy,docker_image_build,,cold,2026-12-18T05:44:11.768Z,2026-12-18T05:44:55.760Z,43.99,,wallclock,success,docker compose build
 airflow_dbt,deploy,compose_up_until_healthy,,cold,2026-12-18T05:45:25.962Z,2026-12-18T05:45:50.233Z,24.27,,wallclock,success,docker compose up -d; wait for /api/v2/monitor/health
+databricks,deploy,bundle_deploy,,cold,2026-12-18T05:56:37.310Z,2026-12-18T05:56:42.154Z,4.84,,wallclock,success,databricks bundle deploy
+fabric,deploy,create_workspace,,cold,2026-12-18T06:27:47.196Z,2026-12-18T06:28:03.999Z,16.8,,wallclock,success,capacity=capacityf2av
+fabric,deploy,create_lakehouses,,cold,2026-12-18T06:28:04.000Z,2026-12-18T06:28:27.328Z,23.33,,wallclock,success,"lh_dp05_bronze, lh_dp05_silver, lh_dp05_gold"
+fabric,deploy,upload_files,,cold,2026-12-18T06:28:27.331Z,2026-12-18T06:28:49.081Z,21.75,,wallclock,success,"workbooks, parser, measure catalog, gold contract"
+fabric,deploy,import_notebooks,,cold,2026-12-18T06:28:49.084Z,2026-12-18T06:28:53.637Z,4.55,,wallclock,failed,4 notebooks
+fabric,deploy,create_workspace,,redeploy,2026-12-18T06:29:07.193Z,2026-12-18T06:29:10.275Z,3.08,,wallclock,success,capacity=capacityf2av; idempotent re-run
+fabric,deploy,create_lakehouses,,redeploy,2026-12-18T06:29:10.275Z,2026-12-18T06:29:19.359Z,9.08,,wallclock,success,"lh_dp05_bronze, lh_dp05_silver, lh_dp05_gold; idempotent re-run"
+fabric,deploy,upload_files,,redeploy,2026-12-18T06:29:19.360Z,2026-12-18T06:29:42.422Z,23.06,,wallclock,success,"workbooks, parser, measure catalog, gold contract; idempotent re-run"
+fabric,deploy,import_notebooks,,cold,2026-12-18T06:29:42.424Z,2026-12-18T06:30:07.478Z,25.05,,wallclock,success,4 notebooks
+fabric,deploy,import_pipeline,,cold,2026-12-18T06:30:07.478Z,2026-12-18T06:30:17.000Z,9.52,,wallclock,success,pl_dp05_medallion
+fabric,deploy,create_workspace,,redeploy,2026-12-18T06:34:19.556Z,2026-12-18T06:34:22.469Z,2.91,,wallclock,success,capacity=capacityf2av; idempotent re-run
+fabric,deploy,create_lakehouses,,redeploy,2026-12-18T06:34:22.472Z,2026-12-18T06:34:31.400Z,8.93,,wallclock,success,"lh_dp05_bronze, lh_dp05_silver, lh_dp05_gold; idempotent re-run"
+fabric,deploy,upload_files,,redeploy,2026-12-18T06:34:31.400Z,2026-12-18T06:34:52.131Z,20.73,,wallclock,success,"workbooks, parser, measure catalog, gold contract; idempotent re-run"
+fabric,deploy,import_notebooks,,redeploy,2026-12-18T06:34:52.134Z,2026-12-18T06:35:19.567Z,27.43,,wallclock,success,4 notebooks; idempotent re-run
+fabric,deploy,import_pipeline,,redeploy,2026-12-18T06:35:19.567Z,2026-12-18T06:35:24.749Z,5.18,,wallclock,success,pl_dp05_medallion; idempotent re-run
+powerbi,deploy,publish_benchmarks,,cold,2026-12-18T07:17:37.696Z,2026-12-18T07:20:09.679Z,151.98,,wallclock,success,upload CSVs + run nb_05_load_benchmarks
+powerbi,deploy,import_semantic_model,,cold,2026-12-18T07:20:11.041Z,2026-12-18T07:20:34.239Z,23.2,,wallclock,success,Direct Lake over lh_dp05_gold
+powerbi,deploy,import_report,,cold,2026-12-18T07:20:34.239Z,2026-12-18T07:20:37.949Z,3.71,,wallclock,failed,6 pages
+powerbi,deploy,import_semantic_model,,redeploy,2026-12-18T07:20:46.576Z,2026-12-18T07:20:56.253Z,9.68,,wallclock,success,Direct Lake over lh_dp05_gold; idempotent re-run
+powerbi,deploy,import_report,,cold,2026-12-18T07:20:56.256Z,2026-12-18T07:20:59.861Z,3.6,,wallclock,failed,6 pages
+powerbi,deploy,import_semantic_model,,redeploy,2026-12-18T07:21:04.467Z,2026-12-18T07:21:14.287Z,9.82,,wallclock,success,Direct Lake over lh_dp05_gold; idempotent re-run
+powerbi,deploy,import_report,,cold,2026-12-18T07:21:14.289Z,2026-12-18T07:21:19.019Z,4.73,,wallclock,success,6 pages
+powerbi,deploy,refresh_and_verify,,cold,2026-12-18T07:21:19.019Z,2026-12-18T07:21:37.852Z,18.83,,wallclock,failed,Direct Lake reframe + DAX spot checks
+powerbi,deploy,import_semantic_model,,redeploy,2026-12-18T07:21:40.956Z,2026-12-18T07:21:50.724Z,9.77,,wallclock,success,Direct Lake over lh_dp05_gold; idempotent re-run
+powerbi,deploy,import_report,,redeploy,2026-12-18T07:21:50.724Z,2026-12-18T07:21:55.428Z,4.7,,wallclock,success,6 pages; idempotent re-run
+powerbi,deploy,refresh_and_verify,,cold,2026-12-18T07:21:55.429Z,2026-12-18T07:22:08.592Z,13.16,,wallclock,failed,Direct Lake reframe + DAX spot checks
+powerbi,deploy,import_semantic_model,,redeploy,2026-12-18T07:23:06.838Z,2026-12-18T07:23:17.305Z,10.47,,wallclock,success,Direct Lake over lh_dp05_gold; idempotent re-run
+powerbi,deploy,import_report,,redeploy,2026-12-18T07:23:17.307Z,2026-12-18T07:23:22.032Z,4.72,,wallclock,success,6 pages; idempotent re-run
+powerbi,deploy,refresh_and_verify,,cold,2026-12-18T07:23:22.032Z,2026-12-18T07:23:46.875Z,24.84,,wallclock,success,Direct Lake reframe + DAX spot checks
+powerbi,deploy,publish_benchmarks,,redeploy,2026-12-18T07:24:05.471Z,2026-12-18T07:26:10.148Z,124.68,,wallclock,success,upload CSVs + run nb_05_load_benchmarks; idempotent re-run
+powerbi,deploy,import_semantic_model,,redeploy,2026-12-18T07:29:29.330Z,2026-12-18T07:29:38.786Z,9.46,,wallclock,success,Direct Lake over lh_dp05_gold; idempotent re-run
+powerbi,deploy,import_report,,redeploy,2026-12-18T07:29:38.787Z,2026-12-18T07:29:44.259Z,5.47,,wallclock,success,6 pages; idempotent re-run
+powerbi,deploy,refresh_and_verify,,redeploy,2026-12-18T07:29:44.260Z,2026-12-18T07:30:06.630Z,22.37,,wallclock,success,Direct Lake reframe + DAX spot checks; idempotent re-run

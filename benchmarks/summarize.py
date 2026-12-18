@@ -72,7 +72,9 @@ def main() -> None:
     for phase in ("build", "deploy"):
         per_stack = defaultdict(list)
         for r in read(phase):
-            if r["duration_sec"]:
+            # Deploy totals = first successful run of each step. Failed attempts and
+            # idempotent re-runs stay in the log (and the report) but not the total.
+            if r["duration_sec"] and (phase == "build" or (r["status"] == "success" and r["run_type"] == "cold")):
                 per_stack[r["stack"]].append(r)
                 out.append({"stack": r["stack"], "phase": phase, "step": r["step"], "n": 1,
                             "min_sec": r["duration_sec"], "median_sec": r["duration_sec"],

@@ -1,0 +1,55 @@
+stack,phase,step,n,min_sec,median_sec,max_sec,cold_sec,warm_median_sec,cold_overhead_sec,first_deploy_sec,notes
+airflow_dbt,run,validate,3,0.04,0.04,0.05,0.05,0.04,0.01,,
+airflow_dbt,run,bronze,3,0.23,0.24,0.25,0.24,0.24,0.0,,
+airflow_dbt,run,silver,3,3.82,3.83,3.87,3.83,3.84,-0.01,,
+airflow_dbt,run,gold,3,1.75,1.76,1.83,1.76,1.79,-0.03,,
+airflow_dbt,run,export,3,0.16,0.17,0.17,0.17,0.17,0.01,,
+airflow_dbt,run,end_to_end,3,8.0,8.37,8.51,8.37,8.25,0.12,,
+databricks,run,setup,3,11.19,12.49,21.87,21.87,11.84,10.03,21.24,
+databricks,run,bronze,3,25.19,27.58,37.06,37.06,26.38,10.68,37.95,
+databricks,run,silver,3,31.61,33.64,47.99,47.99,32.62,15.37,48.11,
+databricks,run,gold,3,30.65,33.56,40.74,40.74,32.11,8.63,40.06,
+databricks,run,export,3,12.57,12.89,13.64,13.64,12.73,0.91,15.88,
+databricks,run,end_to_end,3,114.53,120.79,163.18,163.18,117.66,45.52,165.1,
+fabric,run,bronze,3,48.79,64.35,64.51,64.51,56.57,7.94,92.7,
+fabric,run,silver,3,124.38,185.07,217.15,124.38,201.11,-76.73,82.2,
+fabric,run,gold,3,126.69,186.03,200.13,186.03,163.41,22.62,,
+fabric,run,export,3,50.68,95.42,157.13,157.13,73.05,84.08,,
+fabric,run,end_to_end,3,473.15,544.78,557.54,544.78,515.35,29.43,190.8,
+airflow_dbt,run,gold_parity,8,,,,,,,,8/8 table comparisons passed vs tests/expected_gold
+databricks,run,gold_parity,8,,,,,,,,8/8 table comparisons passed vs tests/expected_gold
+fabric,run,gold_parity,8,,,,,,,,8/8 table comparisons passed vs tests/expected_gold
+shared,build,scaffold_parser_catalog,1,228.0,228.0,228.0,,,,,"repo scaffold, xlsx parser (indent hierarchy), measure catalog generator"
+airflow_dbt,build,bronze_layer,1,140.0,140.0,140.0,,,,,"COPY loader, compose stack, image build; bronze green (99/113/113)"
+airflow_dbt,build,silver_layer,1,59.0,59.0,59.0,,,,,"staging, label-path rebuild, 3 dims + fact, 25 tests; green first run"
+airflow_dbt,build,gold_layer,1,82.0,82.0,82.0,,,,,8 gold marts + tests; green
+airflow_dbt,build,orchestration_dag,1,165.0,165.0,165.0,,,,,"TaskFlow DAG, mapped bronze, dbt per layer, gold export, REST collector; 1 fix (psycopg3 COPY API)"
+airflow_dbt,build,benchmark_and_parity,1,80.0,80.0,80.0,,,,,"collector, 3 benchmark runs, reference gold export, parity script, parser tests, commits"
+databricks,build,code_all_layers,1,177.0,177.0,177.0,,,,,"bundle, setup/bronze/silver/gold/export notebooks ported from dbt, collector"
+databricks,build,debug_to_first_green,1,233.0,233.0,233.0,,,,,1 fix: bundle files root is repo root when sync.paths leaves the bundle; gold parity 8/8 first run (excludes ~8 min the local CLI poller hung after the job had already succeeded)
+fabric,build,code_all_layers,1,509.0,509.0,509.0,,,,,"notebooks ported from Databricks (Git format), pipeline, lakehouse defs, deploy script, collector; not yet deployed (window corrected from file mtimes; excludes idle wait on Databricks CLI)"
+databricks,build,benchmark_and_parity,1,60.0,60.0,60.0,,,,,"schema reset + 3 job runs via collector (unattended), parity 8/8"
+fabric,build,deploy_debug_to_first_green,1,1423.0,1423.0,1423.0,,,,,4 fixes: fab import needs --format .py; fab api hides Location header; OneLake path can't mix GUID+name; OSS Delta can't SET NOT NULL (used CHECK). Each pipeline attempt ~3-9 min on F2. Wall-clock incl. waiting on 3 pipeline attempts (Power BI code was written in parallel during the waits).
+powerbi,build,report_as_code,1,480.0,480.0,480.0,,,,,"TMDL Direct Lake model + PBIR report generator (13 tables, 6 pages, 41 visuals), narrative from gold"
+powerbi,build,deploy_debug_to_first_green,1,725.0,725.0,725.0,,,,,3 fixes: PBIR byConnection needs full service object; report.json needs layoutOptimization; API-created Direct Lake model needs TakeOver to bind credentials
+shared,build,total,1,228.0,228.0,228.0,,,,,3.8 min across 1 steps
+airflow_dbt,build,total,5,526.0,526.0,526.0,,,,,8.8 min across 5 steps
+databricks,build,total,3,470.0,470.0,470.0,,,,,7.8 min across 3 steps
+fabric,build,total,2,1932.0,1932.0,1932.0,,,,,32.2 min across 2 steps
+powerbi,build,total,2,1205.0,1205.0,1205.0,,,,,20.1 min across 2 steps
+airflow_dbt,deploy,docker_image_build,1,43.99,43.99,43.99,,,,,docker compose build
+airflow_dbt,deploy,compose_up_until_healthy,1,24.27,24.27,24.27,,,,,docker compose up -d; wait for /api/v2/monitor/health
+databricks,deploy,bundle_deploy,1,4.84,4.84,4.84,,,,,databricks bundle deploy
+fabric,deploy,create_workspace,1,16.8,16.8,16.8,,,,,capacity=capacityf2av
+fabric,deploy,create_lakehouses,1,23.33,23.33,23.33,,,,,"lh_dp05_bronze, lh_dp05_silver, lh_dp05_gold"
+fabric,deploy,upload_files,1,21.75,21.75,21.75,,,,,"workbooks, parser, measure catalog, gold contract"
+fabric,deploy,import_notebooks,1,25.05,25.05,25.05,,,,,4 notebooks
+fabric,deploy,import_pipeline,1,9.52,9.52,9.52,,,,,pl_dp05_medallion
+powerbi,deploy,publish_benchmarks,1,151.98,151.98,151.98,,,,,upload CSVs + run nb_05_load_benchmarks
+powerbi,deploy,import_semantic_model,1,23.2,23.2,23.2,,,,,Direct Lake over lh_dp05_gold
+powerbi,deploy,import_report,1,4.73,4.73,4.73,,,,,6 pages
+powerbi,deploy,refresh_and_verify,1,24.84,24.84,24.84,,,,,Direct Lake reframe + DAX spot checks
+airflow_dbt,deploy,total,2,68.26,68.26,68.26,,,,,1.1 min across 2 steps
+databricks,deploy,total,1,4.84,4.84,4.84,,,,,0.1 min across 1 steps
+fabric,deploy,total,5,96.45,96.45,96.45,,,,,1.6 min across 5 steps
+powerbi,deploy,total,4,204.75,204.75,204.75,,,,,3.4 min across 4 steps
