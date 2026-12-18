@@ -92,7 +92,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fastest-growing detailed groups, 2025 (top 10 by YoY %)'"
+                  "Value": "'Fastest-growing detailed groups, 2025 (significant at 90%, top 10 by YoY %)'"
                 }
               }
             }
@@ -157,7 +157,60 @@
         }
       },
       {
-        "name": "e12ebdc9d54f54909",
+        "name": "6ac4d1826ed459038",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold_detailed_origin_growth"
+              }
+            },
+            "Property": "is_significant_90"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "gold_detailed_origin_growth",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "is_significant_90"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "b9163a6b7cff58089",
         "field": {
           "Column": {
             "Expression": {
@@ -195,7 +248,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "10L"
+                      "Value": "15L"
                     }
                   }
                 }

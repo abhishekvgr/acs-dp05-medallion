@@ -16,6 +16,7 @@ table gold_age_structure_trend
 
 	column age_band
 		dataType: string
+		sortByColumn: sort_order
 		lineageTag: 6f46a871-e15f-5d33-90a6-fdd22cf71f7e
 		summarizeBy: none
 		sourceColumn: age_band

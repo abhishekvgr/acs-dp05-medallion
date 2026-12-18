@@ -23,6 +23,7 @@ table gold_race_ethnicity_trend
 
 	column group_label
 		dataType: string
+		sortByColumn: sort_order
 		lineageTag: 8851f9c9-217e-5f63-b33d-54173cb25922
 		summarizeBy: none
 		sourceColumn: group_label

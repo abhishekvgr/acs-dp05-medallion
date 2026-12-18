@@ -125,6 +125,10 @@ RELATED_BY_YEAR = [
 ]
 
 
+SORT_BY = {("gold_age_structure_trend", "age_band"): "sort_order",
+           ("gold_race_ethnicity_trend", "group_label"): "sort_order"}
+
+
 def table_tmdl(name: str, columns: list[tuple[str, str]]) -> str:
     lines = [f"table {name}", f"\tlineageTag: {tag(name)}", ""]
     for mname, expr, fmt in MEASURES.get(name, []):
@@ -135,6 +139,9 @@ def table_tmdl(name: str, columns: list[tuple[str, str]]) -> str:
         numeric = dtype in ("int64", "decimal", "double")
         is_key = col in ("survey_year", "run_number", "segment_sort", "sort_order", "growth_rank", "age_min", "age_max", "base_year", "group_count")
         lines += [f"\tcolumn {col}", f"\t\tdataType: {dtype}"]
+        if (name, col) in SORT_BY:
+            # Without this, age bands sort as text ("5-9" after "55-59").
+            lines.append(f"\t\tsortByColumn: {SORT_BY[(name, col)]}")
         if dtype == "int64":
             lines.append("\t\tformatString: 0" if is_key else "\t\tformatString: #,0")
         elif dtype == "decimal":
@@ -212,7 +219,8 @@ def measure(entity: str, prop: str) -> dict:
 def where_in(entity: str, prop: str, values: list, alias: str = "t") -> dict:
     return {"Condition": {"In": {
         "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": alias}}, "Property": prop}}],
-        "Values": [[{"Literal": {"Value": f"{v}L" if isinstance(v, int) else f"'{v}'"}}] for v in values],
+        "Values": [[{"Literal": {"Value": ("true" if v else "false") if isinstance(v, bool)
+                                  else f"{v}L" if isinstance(v, int) else f"'{v}'"}}] for v in values],
     }}}
 
 
@@ -223,6 +231,14 @@ def where_cmp(prop: str, kind: int, value: int, alias: str = "t") -> dict:
         "Left": {"Column": {"Expression": {"SourceRef": {"Source": alias}}, "Property": prop}},
         "Right": {"Literal": {"Value": f"{value}L"}},
     }}}
+
+
+def not_blank(prop: str, alias: str = "t") -> dict:
+    return {"Condition": {"Not": {"Expression": {"Comparison": {
+        "ComparisonKind": 0,
+        "Left": {"Column": {"Expression": {"SourceRef": {"Source": alias}}, "Property": prop}},
+        "Right": {"Literal": {"Value": "null"}},
+    }}}}}
 
 
 def filter_on(entity: str, prop: str, condition: dict, kind: str = "Categorical", name: str = "") -> dict:
@@ -333,7 +349,8 @@ def build_pages() -> list[Page]:
     p = Page("north_star", "North Star & KPIs")
     header(p, "ACS DP05 · North Star: Persons per Housing Unit",
            "U.S., ACS 1-year estimates 2023–2025. Cards show the latest year in the slicer selection.")
-    p.add("slicer", 1080, 10, 180, 60, roles={"Values": [year(K)]})
+    p.add("slicer", 1080, 10, 180, 60, roles={"Values": [year(K)]},
+          filters=[filter_on(K, "survey_year", not_blank("survey_year"), "Advanced")])
     p.add("card", 20, 80, 400, 170, "North Star · persons per housing unit (latest year)",
           roles={"Values": [measure(K, "Persons per Housing Unit")]})
     p.add("card", 20, 260, 195, 110, "YoY change", roles={"Values": [measure(K, "PPHU YoY Change")]})
@@ -391,14 +408,16 @@ def build_pages() -> list[Page]:
           roles={"Category": [year(DIV)], "Y": [col(DIV, "diversity_index", 0)]})
     p.add("clusteredColumnChart", 660, 250, 600, 160, "Share change vs prior year (pp)",
           roles={"Category": [col(RACE, "group_label")], "Y": [col(RACE, "share_pp_change_yoy", 0)], "Series": [year(RACE)]})
-    p.add("clusteredBarChart", 20, 425, 620, 275, "Fastest-growing detailed groups, 2025 (top 10 by YoY %)",
+    p.add("clusteredBarChart", 20, 425, 620, 275, "Fastest-growing detailed groups, 2025 (significant at 90%, top 10 by YoY %)",
           roles={"Category": [col(ORIG, "group_label")], "Y": [col(ORIG, "yoy_pct", 0)]},
           filters=[filter_on(ORIG, "survey_year", where_in(ORIG, "survey_year", [2025])),
-                   filter_on(ORIG, "growth_rank", where_cmp("growth_rank", 4, 10), "Advanced")],
+                   filter_on(ORIG, "is_significant_90", where_in(ORIG, "is_significant_90", [True])),
+                   filter_on(ORIG, "growth_rank", where_cmp("growth_rank", 4, 15), "Advanced")],
           sort=(col(ORIG, "yoy_pct", 0), "Descending"))
     p.add("tableEx", 660, 425, 600, 275, "Detailed groups with MOE significance test (90%)", roles={"Values": [
         year(ORIG), col(ORIG, "group_label"), col(ORIG, "parent_group"), col(ORIG, "population"),
-        col(ORIG, "yoy_pct"), col(ORIG, "z_score"), col(ORIG, "is_significant_90")]})
+        col(ORIG, "yoy_pct"), col(ORIG, "z_score"), col(ORIG, "is_significant_90")]},
+          sort=(year(ORIG), "Descending"))
     pages.append(p)
 
     # 5 — Analysis
@@ -429,7 +448,8 @@ def build_pages() -> list[Page]:
           roles={"Category": [col(B, "stack")], "Y": [measure(B, "Build Minutes")]})
     p.add("clusteredBarChart", 330, 385, 310, 150, "Deploy / setup time (s)",
           roles={"Category": [col(D, "stack")], "Y": [measure(D, "Deploy Seconds")]},
-          filters=[filter_on(D, "status", where_in(D, "status", ["success"]))])
+          filters=[filter_on(D, "status", where_in(D, "status", ["success"])),
+                   filter_on(D, "run_type", where_in(D, "run_type", ["cold"]))])
     p.add("pivotTable", 660, 385, 600, 315, "Tool scorecard (1–5)",
           roles={"Rows": [col(T, "attribute")], "Columns": [col(T, "stack")], "Values": [col(T, "score", 0)]})
     p.add("tableEx", 20, 545, 620, 155, "All runs", roles={"Values": [
@@ -469,6 +489,7 @@ def build_report(pages: list[Page]) -> None:
                                     "version": "2.0.0"})
     write_json(d / "report.json", {
         "$schema": f"{SCHEMA}/item/report/definition/report/1.2.0/schema.json",
+        "layoutOptimization": "None",
         "themeCollection": {"customTheme": {"name": "acs_dp05_theme.json", "reportVersionAtImport": "5.59",
                                             "type": "RegisteredResources"}},
         "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources",

@@ -75,11 +75,13 @@ def publish_benchmarks(ids: dict) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--benchmarks-only", action="store_true")
+    parser.add_argument("--skip-benchmarks", action="store_true", help="model + report only")
     args = parser.parse_args()
     ids = json.loads(IDS.read_text())
 
-    with Step("publish_benchmarks", "upload CSVs + run nb_05_load_benchmarks"):
-        publish_benchmarks(ids)
+    if not args.skip_benchmarks:
+        with Step("publish_benchmarks", "upload CSVs + run nb_05_load_benchmarks"):
+            publish_benchmarks(ids)
     if args.benchmarks_only:
         return
 
@@ -106,13 +108,24 @@ def main() -> None:
         # Desktop uses byPath (local .pbip); the service needs a byConnection to the model id.
         (report / "definition.pbir").write_text(json.dumps({
             "version": "4.0",
-            "datasetReference": {"byConnection": {"connectionString": f"semanticmodelid={ids['SEMANTIC_MODEL_ID']}"}},
+            "datasetReference": {"byConnection": {
+                "connectionString": None,
+                "pbiServiceModelId": None,
+                "pbiModelVirtualServerName": "sobe_wowvirtualserver",
+                "pbiModelDatabaseName": ids["SEMANTIC_MODEL_ID"],
+                "name": "EntityDataSource",
+                "connectionType": "pbiServiceXmlaStyleLive",
+            }},
         }, indent=2))
         fab_import(f"{WS}/{NAME}.Report", report)
         ids["REPORT_ID"] = item_id(f"{WS}/{NAME}.Report")
 
     with Step("refresh_and_verify", "Direct Lake reframe + DAX spot checks"):
         ws_id, ds = ids["WORKSPACE_ID"], ids["SEMANTIC_MODEL_ID"]
+        # A model created through the API has no bound credentials, so Direct Lake
+        # can't read the Delta tables ("cannot access the source Delta table").
+        # Taking it over binds it to the deploying identity.
+        api(f"groups/{ws_id}/datasets/{ds}/Default.TakeOver", "post", {}, audience="powerbi")
         api(f"groups/{ws_id}/datasets/{ds}/refreshes", "post", {"type": "full"}, audience="powerbi")
         import time
         for _ in range(60):
