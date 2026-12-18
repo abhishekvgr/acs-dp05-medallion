@@ -23,6 +23,8 @@ One medallion pipeline built three ways, on **Airflow + dbt (Postgres)**, **Data
 | Deploy / setup | 68 s | **4.8 s** | 96 s |
 | Scorecard (13 attributes, 1–5) | **53** | 52 | 41 |
 
+![Benchmarks page of the Power BI report](docs/benchmarks_page.png)
+
 At 325 source rows, these timings measure platform overhead (scheduler, serverless start-up, Spark sessions), not engine throughput. See the [comparison](docs/tool_comparison.md) for how this changes at county/tract scale, and for which tool fits which situation.
 
 ## What the data says (2023 → 2025)
