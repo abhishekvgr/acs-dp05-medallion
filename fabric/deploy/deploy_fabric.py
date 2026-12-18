@@ -51,6 +51,22 @@ def fab(*args: str, check: bool = True) -> str:
     return proc.stdout.strip()
 
 
+def fab_import(path: str, folder: Path, *extra: str) -> None:
+    """`fab import` with a retry for Fabric's eventual consistency.
+
+    After a failed or deleted import, the display name stays reserved for a
+    minute or two (ItemDisplayNameNotAvailableYet). Wait it out rather than fail.
+    """
+    for attempt in range(12):
+        try:
+            fab("import", path, "-i", str(folder), "-f", *extra)
+            return
+        except RuntimeError as exc:
+            if "ItemDisplayNameNotAvailableYet" not in str(exc) or attempt == 11:
+                raise
+            time.sleep(15)
+
+
 def exists(path: str) -> bool:
     return fab("exists", path, check=False).strip().lower().endswith("true")
 
@@ -139,12 +155,13 @@ def main() -> None:
     with Step("import_notebooks", f"{len(NOTEBOOKS)} notebooks"):
         for nb in NOTEBOOKS:
             built = render(FABRIC_DIR / f"{nb}.Notebook", ids)
-            fab("import", f"{ws}/{nb}.Notebook", "-i", str(built), "-f")
+            # Git-format .py source; without --format the CLI expects .ipynb JSON.
+            fab_import(f"{ws}/{nb}.Notebook", built, "--format", ".py")
             ids[f"{nb.upper()}_ID"] = item_id(f"{ws}/{nb}.Notebook")
 
     with Step("import_pipeline", PIPELINE):
         built = render(FABRIC_DIR / f"{PIPELINE}.DataPipeline", ids)
-        fab("import", f"{ws}/{PIPELINE}.DataPipeline", "-i", str(built), "-f")
+        fab_import(f"{ws}/{PIPELINE}.DataPipeline", built)
         ids[f"{PIPELINE.upper()}_ID"] = item_id(f"{ws}/{PIPELINE}.DataPipeline")
 
     (BUILD_DIR / "deployed_ids.json").write_text(json.dumps(ids, indent=2))

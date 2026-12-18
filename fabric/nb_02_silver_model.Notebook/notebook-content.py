@@ -52,8 +52,12 @@ years = [int(y) for y in survey_years.split(",")]
 bronze, silver = "lh_dp05_bronze", "lh_dp05_silver"
 
 # The shared measure catalog is uploaded to the bronze lakehouse's Files/reference.
+# OneLake wants either names or GUIDs for *both* path segments; mixing them is a
+# 400, so resolve the bronze lakehouse id at runtime.
 workspace_id = notebookutils.runtime.context["currentWorkspaceId"]
-reference_dir = f"abfss://{workspace_id}@onelake.dfs.fabric.microsoft.com/{bronze}.Lakehouse/Files/reference"
+_lh = notebookutils.lakehouse.get(bronze)
+bronze_id = _lh["id"] if isinstance(_lh, dict) else _lh.id
+reference_dir = f"abfss://{workspace_id}@onelake.dfs.fabric.microsoft.com/{bronze_id}/Files/reference"
 
 
 def sql(statement: str):
@@ -283,10 +287,10 @@ join {{silver}}.dim_measure m on m.label_path = t.label_path
 join {{silver}}.dim_geography g on g.geography_name = t.geography_name
 """)
 
-# Delta constraints document (and enforce on any future writes) the fact grain's
-# non-null columns. CREATE OR REPLACE drops them, so re-add each run.
+# Fabric runs OSS Delta, which can't ALTER COLUMN ... SET NOT NULL on an
+# existing table (Databricks can). CHECK constraints enforce the same rule.
 for col in ("survey_year", "geo_id", "measure_code", "estimate", "moe"):
-    sql(f"alter table {{silver}}.fact_dp05_estimate alter column {col} set not null")
+    sql(f"alter table {{silver}}.fact_dp05_estimate add constraint {col}_not_null check ({col} is not null)")
 sql("alter table {silver}.fact_dp05_estimate add constraint moe_non_negative check (moe >= 0)")
 
 # METADATA ********************
