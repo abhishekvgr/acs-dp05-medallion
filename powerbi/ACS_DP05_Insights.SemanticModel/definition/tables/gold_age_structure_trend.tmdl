@@ -1,0 +1,90 @@
+table gold_age_structure_trend
+	lineageTag: 95c9d41f-2caf-54ec-816e-863f74134d04
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ab2aca1-8ab0-56cd-b110-3de3dad4fb75
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column measure_code
+		dataType: string
+		lineageTag: 372a939f-54eb-56ff-83d4-130397a7cbfd
+		summarizeBy: none
+		sourceColumn: measure_code
+
+	column age_band
+		dataType: string
+		lineageTag: 6f46a871-e15f-5d33-90a6-fdd22cf71f7e
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column age_min
+		dataType: int64
+		formatString: 0
+		lineageTag: e9e2f5c0-6e9f-504f-b2ba-ab823fdf350b
+		summarizeBy: none
+		sourceColumn: age_min
+
+	column age_max
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c1db000-725c-52f7-bafb-958014025f2f
+		summarizeBy: none
+		sourceColumn: age_max
+
+	column life_stage
+		dataType: string
+		lineageTag: ce13c086-8082-56a1-a3ce-bf745bf0af78
+		summarizeBy: none
+		sourceColumn: life_stage
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: c7ac3bc6-b29d-5878-977e-3a3e927a2c78
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column population
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e9568e4-1bcc-5db3-a9a5-1165ba1cfee5
+		summarizeBy: sum
+		sourceColumn: population
+
+	column moe
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5fff8230-8a09-51ff-b103-c86ea3c3efa3
+		summarizeBy: sum
+		sourceColumn: moe
+
+	column share_of_population_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 37f7a1fe-333b-5aa6-8ba1-e6c0a0505e2c
+		summarizeBy: sum
+		sourceColumn: share_of_population_pct
+
+	column share_pp_change_yoy
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: a35e3569-a8d6-5dc9-87cd-3e3df2d4c319
+		summarizeBy: sum
+		sourceColumn: share_pp_change_yoy
+
+	column population_yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 4087d544-b635-52f1-9ed3-3205e19e57d6
+		summarizeBy: sum
+		sourceColumn: population_yoy_pct
+
+	partition gold_age_structure_trend = entity
+		mode: directLake
+		source
+			entityName: gold_age_structure_trend
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "age_04",
+  "position": {
+    "x": 970,
+    "y": 395,
+    "z": 4000,
+    "height": 110,
+    "width": 290,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "Old-Age Dependency Ratio"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.Old-Age Dependency Ratio",
+              "nativeQueryRef": "Old-Age Dependency Ratio"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Old-age dependency ratio'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+relationship 55298925-9c54-5e04-87a2-ca28780b081d
+	fromColumn: gold_population_housing_trend.survey_year
+	toColumn: gold_kpi_scorecard.survey_year
+
+relationship b162e13c-2fac-5a07-89b9-29150ce58191
+	fromColumn: gold_age_structure_trend.survey_year
+	toColumn: gold_kpi_scorecard.survey_year
+
+relationship 17a333b4-4d7b-5296-ba63-c95b338e566e
+	fromColumn: gold_race_ethnicity_trend.survey_year
+	toColumn: gold_kpi_scorecard.survey_year
+
+relationship ede33e80-0e12-5d91-a5ec-d9437215f3bf
+	fromColumn: gold_diversity_index_trend.survey_year
+	toColumn: gold_kpi_scorecard.survey_year
+
+relationship 5ae3359d-262d-501a-84e8-c00cce27cacc
+	fromColumn: gold_detailed_origin_growth.survey_year
+	toColumn: gold_kpi_scorecard.survey_year
+
+relationship bb2d2db7-f06d-58a8-99fe-c935ab463986
+	fromColumn: gold_sex_ratio_trend.survey_year
+	toColumn: gold_kpi_scorecard.survey_year
+
+relationship c9571641-88ab-5539-9ca2-69e81e658dfe
+	fromColumn: gold_voting_age_citizen_trend.survey_year
+	toColumn: gold_kpi_scorecard.survey_year

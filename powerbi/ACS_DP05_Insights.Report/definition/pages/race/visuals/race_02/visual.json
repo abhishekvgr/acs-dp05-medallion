@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "race_02",
+  "position": {
+    "x": 660,
+    "y": 80,
+    "z": 2000,
+    "height": 160,
+    "width": 600,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_diversity_index_trend"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_diversity_index_trend.survey_year",
+              "nativeQueryRef": "survey_year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_diversity_index_trend"
+                        }
+                      },
+                      "Property": "diversity_index"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_diversity_index_trend.diversity_index)",
+              "nativeQueryRef": "Sum of diversity_index"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Diversity index (Simpson)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

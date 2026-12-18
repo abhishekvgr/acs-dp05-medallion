@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pop_housing_04",
+  "position": {
+    "x": 660,
+    "y": 425,
+    "z": 4000,
+    "height": 275,
+    "width": 600,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.survey_year",
+              "nativeQueryRef": "survey_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "total_population"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.total_population",
+              "nativeQueryRef": "total_population"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "population_yoy_change"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.population_yoy_change",
+              "nativeQueryRef": "population_yoy_change"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "population_cagr_pct"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.population_cagr_pct",
+              "nativeQueryRef": "population_cagr_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "total_housing_units"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.total_housing_units",
+              "nativeQueryRef": "total_housing_units"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "housing_units_yoy_change"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.housing_units_yoy_change",
+              "nativeQueryRef": "housing_units_yoy_change"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "housing_units_cagr_pct"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.housing_units_cagr_pct",
+              "nativeQueryRef": "housing_units_cagr_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detail'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

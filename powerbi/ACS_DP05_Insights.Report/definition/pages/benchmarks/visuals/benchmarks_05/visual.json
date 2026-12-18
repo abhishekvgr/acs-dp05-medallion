@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "benchmarks_05",
+  "position": {
+    "x": 660,
+    "y": 385,
+    "z": 5000,
+    "height": 315,
+    "width": 600,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_tool_scorecard"
+                    }
+                  },
+                  "Property": "attribute"
+                }
+              },
+              "queryRef": "ops_tool_scorecard.attribute",
+              "nativeQueryRef": "attribute"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_tool_scorecard"
+                    }
+                  },
+                  "Property": "stack"
+                }
+              },
+              "queryRef": "ops_tool_scorecard.stack",
+              "nativeQueryRef": "stack"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ops_tool_scorecard"
+                        }
+                      },
+                      "Property": "score"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ops_tool_scorecard.score)",
+              "nativeQueryRef": "Sum of score"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tool scorecard (1–5)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

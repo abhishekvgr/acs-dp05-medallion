@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "analysis_03",
+  "position": {
+    "x": 800,
+    "y": 395,
+    "z": 3000,
+    "height": 305,
+    "width": 460,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_voting_age_citizen_trend"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_voting_age_citizen_trend.survey_year",
+              "nativeQueryRef": "survey_year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_voting_age_citizen_trend"
+                        }
+                      },
+                      "Property": "adult_population_18_plus"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_voting_age_citizen_trend.adult_population_18_plus)",
+              "nativeQueryRef": "Sum of adult_population_18_plus"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_voting_age_citizen_trend"
+                        }
+                      },
+                      "Property": "cvap_total"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_voting_age_citizen_trend.cvap_total)",
+              "nativeQueryRef": "Sum of cvap_total"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Citizen voting-age population vs adults'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

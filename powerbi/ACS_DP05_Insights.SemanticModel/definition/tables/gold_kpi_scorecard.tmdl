@@ -1,0 +1,187 @@
+table gold_kpi_scorecard
+	lineageTag: e8473ba5-5299-562a-9ff4-fec67d091793
+
+	measure 'Persons per Housing Unit' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[persons_per_housing_unit] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: 0.0000
+		lineageTag: 2d2c8584-8c3b-5b8f-ba89-08ff5c98beaf
+
+	measure 'PPHU YoY Change' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[persons_per_housing_unit_yoy_change] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: +0.0000;-0.0000;0
+		lineageTag: 5a55ac39-6248-5b1b-a42d-74fe61f38816
+
+	measure 'Total Population' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[total_population] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: #,0
+		lineageTag: b3457d44-548f-5474-8ed5-e599d25835ed
+
+	measure 'Population YoY %' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[population_yoy_pct] ), gold_kpi_scorecard[survey_year] = y ) / 100
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: fb3829b1-c88f-550b-b5b0-08f73d1d2978
+
+	measure 'Total Housing Units' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[total_housing_units] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: #,0
+		lineageTag: a3a74da6-c74e-5238-a4ac-81224485c13b
+
+	measure 'Housing Units YoY %' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[housing_units_yoy_pct] ), gold_kpi_scorecard[survey_year] = y ) / 100
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: 818810c8-297b-567c-bda2-a7c90dea507a
+
+	measure 'Median Age' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[median_age] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: 0.0
+		lineageTag: 7fffd6dc-f5b2-5f5f-957d-735b310a237e
+
+	measure 'Diversity Index' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[diversity_index] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: 0.0000
+		lineageTag: b85a871c-a286-5f1e-92de-e45629b5dc27
+
+	measure 'Aging Index' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[aging_index] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: 0.0
+		lineageTag: 739ce857-5825-5cc9-a75f-7317eba09c6a
+
+	measure 'Old-Age Dependency Ratio' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[old_age_dependency_ratio] ), gold_kpi_scorecard[survey_year] = y )
+		formatString: 0.0
+		lineageTag: 1c8b17d8-b776-52fd-b90b-75f8cc4a8af0
+
+	measure 'CVAP Share of Adults' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[cvap_share_of_adults_pct] ), gold_kpi_scorecard[survey_year] = y ) / 100
+		formatString: 0.00%
+		lineageTag: db710899-33da-594e-9f18-8218b239cfc4
+
+	measure 'Hispanic Share' = VAR y = MAX ( gold_kpi_scorecard[survey_year] ) RETURN CALCULATE ( SUM ( gold_kpi_scorecard[hispanic_share_pct] ), gold_kpi_scorecard[survey_year] = y ) / 100
+		formatString: 0.00%
+		lineageTag: b618274f-166e-5dd3-a436-dd8ce6f61fad
+
+	measure 'Latest Year' = MAX ( gold_kpi_scorecard[survey_year] )
+		formatString: 0
+		lineageTag: 78901d71-e01e-5acf-927a-921106ad9bae
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: bfd9413c-9d73-5af7-be25-8142dffbd83c
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column persons_per_housing_unit
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 2ee32caa-5b6b-50d9-825e-c4c2eeab41df
+		summarizeBy: sum
+		sourceColumn: persons_per_housing_unit
+
+	column persons_per_housing_unit_yoy_change
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: bb90ac10-21d2-50c1-9795-7681804e78c9
+		summarizeBy: sum
+		sourceColumn: persons_per_housing_unit_yoy_change
+
+	column total_population
+		dataType: int64
+		formatString: #,0
+		lineageTag: 11dbb229-7a4a-5249-ac3c-07584b5fedbc
+		summarizeBy: sum
+		sourceColumn: total_population
+
+	column population_yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: f478a89d-1a39-5fb2-a3d1-f38a46e3e97f
+		summarizeBy: sum
+		sourceColumn: population_yoy_pct
+
+	column total_housing_units
+		dataType: int64
+		formatString: #,0
+		lineageTag: cb44506c-290b-50ca-a0df-6a490b53ae56
+		summarizeBy: sum
+		sourceColumn: total_housing_units
+
+	column housing_units_yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 905222bc-d0c4-5626-8f57-7fd755667c88
+		summarizeBy: sum
+		sourceColumn: housing_units_yoy_pct
+
+	column median_age
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 541be383-1313-5135-adc8-ce40435d3a63
+		summarizeBy: sum
+		sourceColumn: median_age
+
+	column sex_ratio_males_per_100_females
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 8adfb09e-a861-505b-a5b9-a43b61eaa845
+		summarizeBy: sum
+		sourceColumn: sex_ratio_males_per_100_females
+
+	column working_age_population_18_64
+		dataType: int64
+		formatString: #,0
+		lineageTag: 75ae67b9-eac4-55c6-b7d6-16a8ec72541d
+		summarizeBy: sum
+		sourceColumn: working_age_population_18_64
+
+	column youth_dependency_ratio
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: c7f272bb-8d5c-5104-bedb-ddd06072f644
+		summarizeBy: sum
+		sourceColumn: youth_dependency_ratio
+
+	column old_age_dependency_ratio
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: e48b8f6b-a042-5b6a-9f20-c5c0f1a7757e
+		summarizeBy: sum
+		sourceColumn: old_age_dependency_ratio
+
+	column total_dependency_ratio
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 34ec2397-bbf5-51c2-8dd7-4a32121b3b64
+		summarizeBy: sum
+		sourceColumn: total_dependency_ratio
+
+	column aging_index
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: beaf1048-216c-590f-9694-4a30b31f1ba3
+		summarizeBy: sum
+		sourceColumn: aging_index
+
+	column hispanic_share_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: f2bf049e-75a0-58da-b456-2ed50f0c081d
+		summarizeBy: sum
+		sourceColumn: hispanic_share_pct
+
+	column diversity_index
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 7f4fbb1a-1cf1-56ed-ac50-12fc42fb5000
+		summarizeBy: sum
+		sourceColumn: diversity_index
+
+	column citizen_voting_age_population
+		dataType: int64
+		formatString: #,0
+		lineageTag: fc496ad0-476b-5b6a-9616-8b2ed34cdb76
+		summarizeBy: sum
+		sourceColumn: citizen_voting_age_population
+
+	column cvap_share_of_adults_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 2d8162d9-e42b-5a92-8a83-5dec05cab208
+		summarizeBy: sum
+		sourceColumn: cvap_share_of_adults_pct
+
+	partition gold_kpi_scorecard = entity
+		mode: directLake
+		source
+			entityName: gold_kpi_scorecard
+			schemaName: dbo
+			expressionSource: DatabaseQuery

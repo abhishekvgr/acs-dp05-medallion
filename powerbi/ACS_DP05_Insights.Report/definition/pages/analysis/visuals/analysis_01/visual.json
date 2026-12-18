@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "analysis_01",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 1000,
+    "height": 620,
+    "width": 760,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. North Star: persons per housing unit went 2.3045 (2023) → 2.3178 (2024) → 2.3058 (2025). Population outgrew housing in 2024 (gap 0.58 pp) but housing caught up in 2025 (gap -0.52 pp) as population growth slowed to 0.49%.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. The country is ageing quickly: the aging index (65+ per 100 under-18) rose from 81.6 to 90.4, and the old-age dependency ratio from 29.2 to 31.5. Median age is 39.5.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Diversity keeps rising: the Simpson index went 0.6163 → 0.6352 (≈2.74 equally sized groups). Hispanic share reached 20.47%.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. Largest statistically significant gains in 2025: Mexican +2.0% (z=7.3); Other Hispanic or Latino +2.8% (z=5.2); Puerto Rican +7.6% (z=6.8). Small groups can post big % moves inside their margin of error. Check the significance flag before quoting them.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5. Citizen voting-age population is 92.26% of adults in 2025.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Caveats: ACS 1-year estimates are survey-based (90% MOE published). Detailed White/Black groups begin in 2024, so their first YoY change is 2025. Dependency ratios use DP05's 18–64 working-age cut.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "fontStyle": "italic",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

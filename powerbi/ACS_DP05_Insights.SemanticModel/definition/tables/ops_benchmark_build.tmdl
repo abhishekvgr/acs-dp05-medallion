@@ -1,0 +1,86 @@
+table ops_benchmark_build
+	lineageTag: 5c8702f4-7b2d-51f2-a50f-392b3a92b29b
+
+	measure 'Build Minutes' = SUM ( ops_benchmark_build[duration_sec] ) / 60
+		formatString: 0.0
+		lineageTag: 2f982a88-1786-529f-85ec-416236579f92
+
+	column stack
+		dataType: string
+		lineageTag: c506467f-0001-52c3-8015-1ef21ef86800
+		summarizeBy: none
+		sourceColumn: stack
+
+	column phase
+		dataType: string
+		lineageTag: 1f67d250-6c3d-5975-95ba-392a128f8027
+		summarizeBy: none
+		sourceColumn: phase
+
+	column step
+		dataType: string
+		lineageTag: 1cb279ab-6d05-54ab-9df6-7af382771f15
+		summarizeBy: none
+		sourceColumn: step
+
+	column run_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 079ea97e-25bd-51b9-9062-55745beb82dc
+		summarizeBy: none
+		sourceColumn: run_number
+
+	column run_type
+		dataType: string
+		lineageTag: 8adc9d27-be9a-54a2-8f9c-138adc6672e9
+		summarizeBy: none
+		sourceColumn: run_type
+
+	column started_at
+		dataType: dateTime
+		lineageTag: d942b79e-7c37-524c-8893-a671bcb571fe
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column ended_at
+		dataType: dateTime
+		lineageTag: 326e166e-e768-5fcc-a7cf-615a59fe3e7d
+		summarizeBy: none
+		sourceColumn: ended_at
+
+	column duration_sec
+		dataType: double
+		lineageTag: 72b6af8b-36e9-5437-8fa3-61bea4d42e40
+		summarizeBy: sum
+		sourceColumn: duration_sec
+
+	column rows_processed
+		dataType: string
+		lineageTag: c7bce5d7-08fb-59dc-9961-815c1c7ce4dc
+		summarizeBy: none
+		sourceColumn: rows_processed
+
+	column source
+		dataType: string
+		lineageTag: 2ec6acbc-cd96-5dec-be76-8eeaa9fe7937
+		summarizeBy: none
+		sourceColumn: source
+
+	column status
+		dataType: string
+		lineageTag: a06fa7eb-be3b-5452-b089-e4d712c7e68f
+		summarizeBy: none
+		sourceColumn: status
+
+	column notes
+		dataType: string
+		lineageTag: a4f9f93f-2de4-5930-b187-721d4c95e4ee
+		summarizeBy: none
+		sourceColumn: notes
+
+	partition ops_benchmark_build = entity
+		mode: directLake
+		source
+			entityName: ops_benchmark_build
+			schemaName: dbo
+			expressionSource: DatabaseQuery

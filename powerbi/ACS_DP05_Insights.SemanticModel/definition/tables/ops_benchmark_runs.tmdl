@@ -1,0 +1,90 @@
+table ops_benchmark_runs
+	lineageTag: 2018136a-551a-574d-b5fb-32809ae5e484
+
+	measure 'Median Duration (s)' = MEDIAN ( ops_benchmark_runs[duration_sec] )
+		formatString: 0.0
+		lineageTag: de1ad22e-0086-5258-a4bc-773ebe1a4417
+
+	measure 'Runs' = DISTINCTCOUNT ( ops_benchmark_runs[run_number] )
+		formatString: 0
+		lineageTag: d336ed61-d0d8-59a6-b313-e023fa1f5862
+
+	column stack
+		dataType: string
+		lineageTag: 584adbb0-be5f-578d-8be3-891175ffee0c
+		summarizeBy: none
+		sourceColumn: stack
+
+	column phase
+		dataType: string
+		lineageTag: 300415c7-4bd4-5549-a322-a0becb048b52
+		summarizeBy: none
+		sourceColumn: phase
+
+	column step
+		dataType: string
+		lineageTag: e08952ad-0a40-5937-98de-248c2fbd2bb2
+		summarizeBy: none
+		sourceColumn: step
+
+	column run_number
+		dataType: int64
+		formatString: 0
+		lineageTag: ae299442-7028-57ef-a16d-20b40ccf3097
+		summarizeBy: none
+		sourceColumn: run_number
+
+	column run_type
+		dataType: string
+		lineageTag: c6327dee-9327-500c-a5e5-f9076e7aa230
+		summarizeBy: none
+		sourceColumn: run_type
+
+	column started_at
+		dataType: dateTime
+		lineageTag: c7ec67e8-3cdd-5e2f-b750-b27ecd9212c4
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column ended_at
+		dataType: dateTime
+		lineageTag: ade5ad5c-28fe-5eff-944b-ab747eb9865f
+		summarizeBy: none
+		sourceColumn: ended_at
+
+	column duration_sec
+		dataType: double
+		lineageTag: fe1075c3-d9d3-5762-ac03-df0f8fbe93b8
+		summarizeBy: sum
+		sourceColumn: duration_sec
+
+	column rows_processed
+		dataType: string
+		lineageTag: e2607213-25d5-5734-a35e-12297af434db
+		summarizeBy: none
+		sourceColumn: rows_processed
+
+	column source
+		dataType: string
+		lineageTag: 5972c187-0fd1-5908-b454-6ad2a2c867bc
+		summarizeBy: none
+		sourceColumn: source
+
+	column status
+		dataType: string
+		lineageTag: 129ddd7d-8ae7-59e3-b3a6-ee8ca8880b99
+		summarizeBy: none
+		sourceColumn: status
+
+	column notes
+		dataType: string
+		lineageTag: 182d1086-4ae8-53be-9832-5a8d5846e7e3
+		summarizeBy: none
+		sourceColumn: notes
+
+	partition ops_benchmark_runs = entity
+		mode: directLake
+		source
+			entityName: ops_benchmark_runs
+			schemaName: dbo
+			expressionSource: DatabaseQuery

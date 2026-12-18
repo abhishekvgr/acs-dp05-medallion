@@ -1,0 +1,40 @@
+table ops_tool_scorecard
+	lineageTag: 872f3db6-7710-5b2a-9b01-a2f8ffe6d61f
+
+	column attribute
+		dataType: string
+		lineageTag: a5205ea4-dae5-5464-9e7c-2a2379bbea3f
+		summarizeBy: none
+		sourceColumn: attribute
+
+	column stack
+		dataType: string
+		lineageTag: 9558ddfa-6b48-50a3-b23f-3e7749c9362b
+		summarizeBy: none
+		sourceColumn: stack
+
+	column score
+		dataType: int64
+		formatString: #,0
+		lineageTag: d8a7e09a-d6ae-5ba9-94bc-05c5bfb6ff85
+		summarizeBy: sum
+		sourceColumn: score
+
+	column weight
+		dataType: double
+		lineageTag: 7c79476f-8cb5-5113-84f9-f674561e9336
+		summarizeBy: sum
+		sourceColumn: weight
+
+	column rationale
+		dataType: string
+		lineageTag: cf0174b4-3456-51fc-b033-2100d7c2740b
+		summarizeBy: none
+		sourceColumn: rationale
+
+	partition ops_tool_scorecard = entity
+		mode: directLake
+		source
+			entityName: ops_tool_scorecard
+			schemaName: dbo
+			expressionSource: DatabaseQuery

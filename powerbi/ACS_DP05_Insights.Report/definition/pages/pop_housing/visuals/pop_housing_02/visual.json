@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pop_housing_02",
+  "position": {
+    "x": 800,
+    "y": 80,
+    "z": 2000,
+    "height": 330,
+    "width": 460,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_population_housing_trend"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_population_housing_trend.survey_year",
+              "nativeQueryRef": "survey_year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_population_housing_trend"
+                        }
+                      },
+                      "Property": "housing_gap_pp"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_population_housing_trend.housing_gap_pp)",
+              "nativeQueryRef": "Sum of housing_gap_pp"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Housing gap (pp): positive = housing falling behind'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "north_star_01",
+  "position": {
+    "x": 1080,
+    "y": 10,
+    "z": 1000,
+    "height": 60,
+    "width": 180,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.survey_year",
+              "nativeQueryRef": "survey_year"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

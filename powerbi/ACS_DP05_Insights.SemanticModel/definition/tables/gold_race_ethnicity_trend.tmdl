@@ -1,0 +1,84 @@
+table gold_race_ethnicity_trend
+	lineageTag: 6c74c476-9668-5d10-97c6-ead33c205a35
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4735fea8-674a-56a7-9e01-921b0871d5df
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column base_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1414da98-b400-501d-ad77-7e449ce1a8b5
+		summarizeBy: none
+		sourceColumn: base_year
+
+	column measure_code
+		dataType: string
+		lineageTag: 14f232bc-bec0-5099-96ad-19d9ce6ddda2
+		summarizeBy: none
+		sourceColumn: measure_code
+
+	column group_label
+		dataType: string
+		lineageTag: 8851f9c9-217e-5f63-b33d-54173cb25922
+		summarizeBy: none
+		sourceColumn: group_label
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: cb2315c5-83ce-5f8f-8548-3a69f8341015
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column population
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8abebd33-8d42-5d62-bc0c-fdd845d57e82
+		summarizeBy: sum
+		sourceColumn: population
+
+	column moe
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b86a714-e6c1-5d04-8132-ffd0010d604d
+		summarizeBy: sum
+		sourceColumn: moe
+
+	column share_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: e81899c9-5e45-5dc4-b1b0-611c836d3554
+		summarizeBy: sum
+		sourceColumn: share_pct
+
+	column share_pp_change_yoy
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: f72ab04f-3787-5c1f-846c-dcaadad5f0ca
+		summarizeBy: sum
+		sourceColumn: share_pp_change_yoy
+
+	column population_yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 8f8b115e-d7b2-5afa-a895-ebf203ed16eb
+		summarizeBy: sum
+		sourceColumn: population_yoy_pct
+
+	column population_cagr_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: f13f9773-d91e-577f-ba49-12604bb2f751
+		summarizeBy: sum
+		sourceColumn: population_cagr_pct
+
+	partition gold_race_ethnicity_trend = entity
+		mode: directLake
+		source
+			entityName: gold_race_ethnicity_trend
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "benchmarks_03",
+  "position": {
+    "x": 20,
+    "y": 385,
+    "z": 3000,
+    "height": 150,
+    "width": 300,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_build"
+                    }
+                  },
+                  "Property": "stack"
+                }
+              },
+              "queryRef": "ops_benchmark_build.stack",
+              "nativeQueryRef": "stack"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_build"
+                    }
+                  },
+                  "Property": "Build Minutes"
+                }
+              },
+              "queryRef": "ops_benchmark_build.Build Minutes",
+              "nativeQueryRef": "Build Minutes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Build time (minutes)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

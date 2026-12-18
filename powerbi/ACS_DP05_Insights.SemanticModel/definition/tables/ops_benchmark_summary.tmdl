@@ -1,0 +1,82 @@
+table ops_benchmark_summary
+	lineageTag: 8323b648-1b7a-5677-8822-13597c02ce44
+
+	column stack
+		dataType: string
+		lineageTag: 68971f3f-9bfe-5f9a-ba27-e8cf92f3d7ef
+		summarizeBy: none
+		sourceColumn: stack
+
+	column phase
+		dataType: string
+		lineageTag: dd96a159-f97a-53cd-8c28-b81d2b9827f8
+		summarizeBy: none
+		sourceColumn: phase
+
+	column step
+		dataType: string
+		lineageTag: 3c2b05d1-381c-598a-b39e-1a9c88b06844
+		summarizeBy: none
+		sourceColumn: step
+
+	column n
+		dataType: int64
+		formatString: #,0
+		lineageTag: b69e31d3-0d09-5ece-b716-08b09d8ec410
+		summarizeBy: sum
+		sourceColumn: n
+
+	column min_sec
+		dataType: double
+		lineageTag: e5b2fae5-9c35-5775-9e72-61fe5175b287
+		summarizeBy: sum
+		sourceColumn: min_sec
+
+	column median_sec
+		dataType: double
+		lineageTag: e4d23d90-2df6-5446-8229-ddb1777ccb05
+		summarizeBy: sum
+		sourceColumn: median_sec
+
+	column max_sec
+		dataType: double
+		lineageTag: 139b8666-532d-5fcb-9215-b5f4062f0163
+		summarizeBy: sum
+		sourceColumn: max_sec
+
+	column cold_sec
+		dataType: double
+		lineageTag: 1bd2d9cd-5a41-54a4-acb8-d624d82d50f8
+		summarizeBy: sum
+		sourceColumn: cold_sec
+
+	column warm_median_sec
+		dataType: double
+		lineageTag: 368b7197-46a8-5975-b92d-a293c27a571f
+		summarizeBy: sum
+		sourceColumn: warm_median_sec
+
+	column cold_overhead_sec
+		dataType: double
+		lineageTag: a21975d9-24d2-502a-a209-fe84777712b0
+		summarizeBy: sum
+		sourceColumn: cold_overhead_sec
+
+	column first_deploy_sec
+		dataType: double
+		lineageTag: c5e62951-e3a7-570d-9999-b3a6e633eb4e
+		summarizeBy: sum
+		sourceColumn: first_deploy_sec
+
+	column notes
+		dataType: string
+		lineageTag: 9b36ca87-6d86-522b-8ffb-e49221eb7198
+		summarizeBy: none
+		sourceColumn: notes
+
+	partition ops_benchmark_summary = entity
+		mode: directLake
+		source
+			entityName: ops_benchmark_summary
+			schemaName: dbo
+			expressionSource: DatabaseQuery

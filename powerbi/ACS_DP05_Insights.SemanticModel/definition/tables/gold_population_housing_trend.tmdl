@@ -1,0 +1,107 @@
+table gold_population_housing_trend
+	lineageTag: 526b5e99-2477-548e-891d-d94658d8235a
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 73813f25-bf4f-5c3d-ad70-975f53b58958
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column base_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 00096e77-de96-5573-875f-848707ab983a
+		summarizeBy: none
+		sourceColumn: base_year
+
+	column total_population
+		dataType: int64
+		formatString: #,0
+		lineageTag: cd982449-33d9-5045-b903-15810427a235
+		summarizeBy: sum
+		sourceColumn: total_population
+
+	column population_yoy_change
+		dataType: int64
+		formatString: #,0
+		lineageTag: f8c98d08-7c2c-5ebd-9a1a-c664253dddd0
+		summarizeBy: sum
+		sourceColumn: population_yoy_change
+
+	column population_yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 6b2a9e80-cf6a-5a02-ab4e-e0a454f14f9b
+		summarizeBy: sum
+		sourceColumn: population_yoy_pct
+
+	column population_index
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 780a973a-f6b7-5cf7-86eb-54ae62780ca8
+		summarizeBy: sum
+		sourceColumn: population_index
+
+	column population_cagr_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 6a87b3b4-868e-5d20-bbfe-5e1f01c304fd
+		summarizeBy: sum
+		sourceColumn: population_cagr_pct
+
+	column total_housing_units
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1b89fc99-a1bc-5c72-a5b4-9fc3cdc1c62f
+		summarizeBy: sum
+		sourceColumn: total_housing_units
+
+	column housing_units_yoy_change
+		dataType: int64
+		formatString: #,0
+		lineageTag: 461c75c6-2049-548b-9a5f-abfacb624a3e
+		summarizeBy: sum
+		sourceColumn: housing_units_yoy_change
+
+	column housing_units_yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 635af17f-6bce-5fdc-8454-88463107beb6
+		summarizeBy: sum
+		sourceColumn: housing_units_yoy_pct
+
+	column housing_units_index
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: a8fae0c7-d88d-5078-aaeb-c001b4bec506
+		summarizeBy: sum
+		sourceColumn: housing_units_index
+
+	column housing_units_cagr_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 35292806-a5b9-55a1-82ae-c921d73a8cca
+		summarizeBy: sum
+		sourceColumn: housing_units_cagr_pct
+
+	column housing_gap_pp
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: bb5220e2-f934-5f19-96a7-654fc573da37
+		summarizeBy: sum
+		sourceColumn: housing_gap_pp
+
+	column persons_per_housing_unit
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: d70b9250-568c-55b5-a1cd-9993d39b5e24
+		summarizeBy: sum
+		sourceColumn: persons_per_housing_unit
+
+	partition gold_population_housing_trend = entity
+		mode: directLake
+		source
+			entityName: gold_population_housing_trend
+			schemaName: dbo
+			expressionSource: DatabaseQuery

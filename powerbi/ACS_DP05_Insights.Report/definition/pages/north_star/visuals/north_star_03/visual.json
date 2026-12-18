@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "north_star_03",
+  "position": {
+    "x": 20,
+    "y": 260,
+    "z": 3000,
+    "height": 110,
+    "width": 195,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "PPHU YoY Change"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.PPHU YoY Change",
+              "nativeQueryRef": "PPHU YoY Change"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'YoY change'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

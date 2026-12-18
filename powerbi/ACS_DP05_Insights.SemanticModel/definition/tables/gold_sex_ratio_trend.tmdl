@@ -1,0 +1,71 @@
+table gold_sex_ratio_trend
+	lineageTag: 90155888-81bb-5e3c-9d1c-1ed8dd4144fc
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 52e6e3cd-d3db-59a9-8965-b876f240c931
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column population_segment
+		dataType: string
+		lineageTag: 97dcc24c-e401-56fd-ad1f-d2ac79190916
+		summarizeBy: none
+		sourceColumn: population_segment
+
+	column segment_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: def6cd1b-4471-5d65-932c-0b116cb7bc9a
+		summarizeBy: none
+		sourceColumn: segment_sort
+
+	column males
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9dafa0ef-a2ec-51ff-8eb8-35387279c71c
+		summarizeBy: sum
+		sourceColumn: males
+
+	column females
+		dataType: int64
+		formatString: #,0
+		lineageTag: 59bf13fd-4724-52cc-85bc-aa260bae538e
+		summarizeBy: sum
+		sourceColumn: females
+
+	column sex_ratio_published
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: b1ebf103-58b4-508f-aa41-7b11000f1d02
+		summarizeBy: sum
+		sourceColumn: sex_ratio_published
+
+	column sex_ratio_computed
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 2d4c7dfa-db55-57a6-867b-0e5f0290391b
+		summarizeBy: sum
+		sourceColumn: sex_ratio_computed
+
+	column female_share_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 858b9909-e028-5619-b617-900726f63924
+		summarizeBy: sum
+		sourceColumn: female_share_pct
+
+	column sex_ratio_yoy_change
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: fbbba9cf-d37e-503a-97e1-e8f37422eded
+		summarizeBy: sum
+		sourceColumn: sex_ratio_yoy_change
+
+	partition gold_sex_ratio_trend = entity
+		mode: directLake
+		source
+			entityName: gold_sex_ratio_trend
+			schemaName: dbo
+			expressionSource: DatabaseQuery

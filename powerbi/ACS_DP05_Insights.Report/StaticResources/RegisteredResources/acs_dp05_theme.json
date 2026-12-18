@@ -1,0 +1,16 @@
+{
+  "name": "acs_dp05_theme",
+  "dataColors": [
+    "#2F5D8A",
+    "#E07B39",
+    "#3C9D74",
+    "#8C5DA8",
+    "#C9A227",
+    "#D1495B",
+    "#5AA9C8",
+    "#7A7A7A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#2F5D8A"
+}

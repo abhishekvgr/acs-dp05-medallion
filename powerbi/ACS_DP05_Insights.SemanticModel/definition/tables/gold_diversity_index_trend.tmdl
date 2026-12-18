@@ -1,0 +1,64 @@
+table gold_diversity_index_trend
+	lineageTag: c5edddee-09ad-54ff-aaac-6677fc663703
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 06bd651e-cb4a-5c94-b67b-3b6b96c752e4
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column group_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 53de1200-1e4c-5bf1-80df-f3f8bd9ed669
+		summarizeBy: none
+		sourceColumn: group_count
+
+	column population_covered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0bd12dba-3a67-5a5a-8485-e9b9083f4b70
+		summarizeBy: sum
+		sourceColumn: population_covered
+
+	column diversity_index
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 3ce476c9-9aae-5719-a5b9-e8b74fdfbada
+		summarizeBy: sum
+		sourceColumn: diversity_index
+
+	column diversity_index_yoy_change
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 3ec4532e-4cc7-5e07-bc6c-ee536e1e50d9
+		summarizeBy: sum
+		sourceColumn: diversity_index_yoy_change
+
+	column effective_number_of_groups
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 2403c3a8-8e14-5eee-bf54-5f08869dc52d
+		summarizeBy: sum
+		sourceColumn: effective_number_of_groups
+
+	column largest_group_code
+		dataType: string
+		lineageTag: 0ac2b8a7-0db3-5a0b-acaf-c37909f6d367
+		summarizeBy: none
+		sourceColumn: largest_group_code
+
+	column largest_group_share_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 28dbc4c1-dd43-5247-81c9-9b4fe5bd3844
+		summarizeBy: sum
+		sourceColumn: largest_group_share_pct
+
+	partition gold_diversity_index_trend = entity
+		mode: directLake
+		source
+			entityName: gold_diversity_index_trend
+			schemaName: dbo
+			expressionSource: DatabaseQuery

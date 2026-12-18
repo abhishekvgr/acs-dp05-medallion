@@ -1,0 +1,193 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "benchmarks_06",
+  "position": {
+    "x": 20,
+    "y": 545,
+    "z": 6000,
+    "height": 155,
+    "width": 620,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_runs"
+                    }
+                  },
+                  "Property": "stack"
+                }
+              },
+              "queryRef": "ops_benchmark_runs.stack",
+              "nativeQueryRef": "stack"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_runs"
+                    }
+                  },
+                  "Property": "run_number"
+                }
+              },
+              "queryRef": "ops_benchmark_runs.run_number",
+              "nativeQueryRef": "run_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_runs"
+                    }
+                  },
+                  "Property": "run_type"
+                }
+              },
+              "queryRef": "ops_benchmark_runs.run_type",
+              "nativeQueryRef": "run_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_runs"
+                    }
+                  },
+                  "Property": "step"
+                }
+              },
+              "queryRef": "ops_benchmark_runs.step",
+              "nativeQueryRef": "step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_runs"
+                    }
+                  },
+                  "Property": "duration_sec"
+                }
+              },
+              "queryRef": "ops_benchmark_runs.duration_sec",
+              "nativeQueryRef": "duration_sec"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_benchmark_runs"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "ops_benchmark_runs.status",
+              "nativeQueryRef": "status"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All runs'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3c2e09d6efa75ced8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ops_benchmark_runs"
+              }
+            },
+            "Property": "step"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "ops_benchmark_runs",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "step"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'end_to_end'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'gold_parity'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

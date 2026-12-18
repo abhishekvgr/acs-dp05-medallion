@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "race_03",
+  "position": {
+    "x": 660,
+    "y": 250,
+    "z": 3000,
+    "height": 160,
+    "width": 600,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_race_ethnicity_trend"
+                    }
+                  },
+                  "Property": "group_label"
+                }
+              },
+              "queryRef": "gold_race_ethnicity_trend.group_label",
+              "nativeQueryRef": "group_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold_race_ethnicity_trend"
+                        }
+                      },
+                      "Property": "share_pp_change_yoy"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold_race_ethnicity_trend.share_pp_change_yoy)",
+              "nativeQueryRef": "Sum of share_pp_change_yoy"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_race_ethnicity_trend"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_race_ethnicity_trend.survey_year",
+              "nativeQueryRef": "survey_year"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share change vs prior year (pp)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

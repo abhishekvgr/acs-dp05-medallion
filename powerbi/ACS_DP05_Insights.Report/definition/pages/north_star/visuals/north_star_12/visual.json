@@ -1,0 +1,199 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "north_star_12",
+  "position": {
+    "x": 20,
+    "y": 500,
+    "z": 12000,
+    "height": 200,
+    "width": 1240,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.survey_year",
+              "nativeQueryRef": "survey_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "persons_per_housing_unit"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.persons_per_housing_unit",
+              "nativeQueryRef": "persons_per_housing_unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "total_population"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.total_population",
+              "nativeQueryRef": "total_population"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "population_yoy_pct"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.population_yoy_pct",
+              "nativeQueryRef": "population_yoy_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "total_housing_units"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.total_housing_units",
+              "nativeQueryRef": "total_housing_units"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "housing_units_yoy_pct"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.housing_units_yoy_pct",
+              "nativeQueryRef": "housing_units_yoy_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "median_age"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.median_age",
+              "nativeQueryRef": "median_age"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "old_age_dependency_ratio"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.old_age_dependency_ratio",
+              "nativeQueryRef": "old_age_dependency_ratio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "aging_index"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.aging_index",
+              "nativeQueryRef": "aging_index"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "diversity_index"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.diversity_index",
+              "nativeQueryRef": "diversity_index"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "cvap_share_of_adults_pct"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.cvap_share_of_adults_pct",
+              "nativeQueryRef": "cvap_share_of_adults_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scorecard by year'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

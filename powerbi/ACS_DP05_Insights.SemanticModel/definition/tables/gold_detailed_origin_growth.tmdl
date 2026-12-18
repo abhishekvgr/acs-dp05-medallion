@@ -1,0 +1,103 @@
+table gold_detailed_origin_growth
+	lineageTag: 640d8ebe-9f99-5083-ae8e-9bad421ba2fa
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 38487d37-5b5c-57f8-b1c1-544a2e299708
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column measure_code
+		dataType: string
+		lineageTag: ef04890b-eb9d-5455-a05d-1dfc2825db28
+		summarizeBy: none
+		sourceColumn: measure_code
+
+	column group_label
+		dataType: string
+		lineageTag: 03bb3723-4e6d-5a63-be00-bdb39d94b289
+		summarizeBy: none
+		sourceColumn: group_label
+
+	column parent_group
+		dataType: string
+		lineageTag: febd8236-56fb-5a3d-bc04-959894e61746
+		summarizeBy: none
+		sourceColumn: parent_group
+
+	column population
+		dataType: int64
+		formatString: #,0
+		lineageTag: 12760ebb-9360-56eb-adbe-e878e4cd7351
+		summarizeBy: sum
+		sourceColumn: population
+
+	column moe
+		dataType: int64
+		formatString: #,0
+		lineageTag: 245f887e-2336-5648-8007-6894a8acd2e2
+		summarizeBy: sum
+		sourceColumn: moe
+
+	column prior_year_population
+		dataType: int64
+		formatString: #,0
+		lineageTag: 73b7de7e-51a1-5e90-b1b6-fda88a3a2e7f
+		summarizeBy: sum
+		sourceColumn: prior_year_population
+
+	column prior_year_moe
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2282ab7a-7a1a-5a41-a778-45c70d71e9df
+		summarizeBy: sum
+		sourceColumn: prior_year_moe
+
+	column yoy_change
+		dataType: int64
+		formatString: #,0
+		lineageTag: fcf5fd25-12e6-5d26-8a98-6774ac9540e4
+		summarizeBy: sum
+		sourceColumn: yoy_change
+
+	column yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: f9df046e-ea14-575b-9daa-cc12d7990706
+		summarizeBy: sum
+		sourceColumn: yoy_pct
+
+	column change_moe_90
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 60f31456-61c6-5050-8d73-95353d1b71be
+		summarizeBy: sum
+		sourceColumn: change_moe_90
+
+	column z_score
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: aa7e926c-42f1-5f23-b64d-ba4da73c3aa6
+		summarizeBy: sum
+		sourceColumn: z_score
+
+	column is_significant_90
+		dataType: boolean
+		lineageTag: 7d314ce6-bb11-5c1f-bac4-2ead1b4e5f7c
+		summarizeBy: none
+		sourceColumn: is_significant_90
+
+	column growth_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fe42561-a18f-5932-8d38-59fcae9c7017
+		summarizeBy: none
+		sourceColumn: growth_rank
+
+	partition gold_detailed_origin_growth = entity
+		mode: directLake
+		source
+			entityName: gold_detailed_origin_growth
+			schemaName: dbo
+			expressionSource: DatabaseQuery

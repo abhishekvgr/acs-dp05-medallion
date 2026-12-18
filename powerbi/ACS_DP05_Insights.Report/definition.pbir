@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../ACS_DP05_Insights.SemanticModel"
+    }
+  }
+}

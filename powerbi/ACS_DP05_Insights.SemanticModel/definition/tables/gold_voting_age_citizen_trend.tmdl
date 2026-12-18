@@ -1,0 +1,79 @@
+table gold_voting_age_citizen_trend
+	lineageTag: cf3e7dda-b53c-506e-8e13-a5fe2dfa65d1
+
+	column survey_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a9a47fc9-7826-547b-9712-b420caefc1bb
+		summarizeBy: none
+		sourceColumn: survey_year
+
+	column cvap_total
+		dataType: int64
+		formatString: #,0
+		lineageTag: c625d801-201e-5a22-9452-bb71ffcae529
+		summarizeBy: sum
+		sourceColumn: cvap_total
+
+	column cvap_male
+		dataType: int64
+		formatString: #,0
+		lineageTag: b5c7aa02-7c7b-5781-9f44-970f60a1e177
+		summarizeBy: sum
+		sourceColumn: cvap_male
+
+	column cvap_female
+		dataType: int64
+		formatString: #,0
+		lineageTag: e6d71f33-caed-5055-abb8-f596ca44b29c
+		summarizeBy: sum
+		sourceColumn: cvap_female
+
+	column adult_population_18_plus
+		dataType: int64
+		formatString: #,0
+		lineageTag: d763f0a1-e993-5420-9d5a-be28ffc0f2a3
+		summarizeBy: sum
+		sourceColumn: adult_population_18_plus
+
+	column non_citizen_adults_est
+		dataType: int64
+		formatString: #,0
+		lineageTag: 073c0293-6235-5a2d-977d-b4ffcc6f4f0d
+		summarizeBy: sum
+		sourceColumn: non_citizen_adults_est
+
+	column cvap_share_of_adults_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 881f9df8-0948-5146-89bf-54e4b5621e1e
+		summarizeBy: sum
+		sourceColumn: cvap_share_of_adults_pct
+
+	column cvap_female_share_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 3eebad25-3712-51da-b217-c162a86abc51
+		summarizeBy: sum
+		sourceColumn: cvap_female_share_pct
+
+	column cvap_yoy_change
+		dataType: int64
+		formatString: #,0
+		lineageTag: b916d9ff-af14-5424-8bd8-a4ae88dae366
+		summarizeBy: sum
+		sourceColumn: cvap_yoy_change
+
+	column cvap_yoy_pct
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 09310ebe-5e26-5366-9200-19052d8448b6
+		summarizeBy: sum
+		sourceColumn: cvap_yoy_pct
+
+	partition gold_voting_age_citizen_trend = entity
+		mode: directLake
+		source
+			entityName: gold_voting_age_citizen_trend
+			schemaName: dbo
+			expressionSource: DatabaseQuery

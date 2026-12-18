@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "north_star_02",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 2000,
+    "height": 170,
+    "width": 400,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpi_scorecard"
+                    }
+                  },
+                  "Property": "Persons per Housing Unit"
+                }
+              },
+              "queryRef": "gold_kpi_scorecard.Persons per Housing Unit",
+              "nativeQueryRef": "Persons per Housing Unit"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'North Star · persons per housing unit (latest year)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

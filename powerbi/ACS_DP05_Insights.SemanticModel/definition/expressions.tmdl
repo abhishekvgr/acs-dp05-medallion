@@ -1,0 +1,8 @@
+/// Direct Lake binding to the lh_dp05_gold SQL analytics endpoint.
+/// Placeholders are resolved by deploy_powerbi.py.
+expression DatabaseQuery =
+		let
+		    database = Sql.Database("{{GOLD_SQL_ENDPOINT}}", "{{GOLD_SQL_ENDPOINT_ID}}")
+		in
+		    database
+	lineageTag: d5718a30-2385-5e8f-aab4-bd1c08361d8e

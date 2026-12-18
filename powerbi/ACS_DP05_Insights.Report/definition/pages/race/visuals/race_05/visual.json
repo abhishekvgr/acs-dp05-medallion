@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "race_05",
+  "position": {
+    "x": 660,
+    "y": 425,
+    "z": 5000,
+    "height": 275,
+    "width": 600,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_detailed_origin_growth"
+                    }
+                  },
+                  "Property": "survey_year"
+                }
+              },
+              "queryRef": "gold_detailed_origin_growth.survey_year",
+              "nativeQueryRef": "survey_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_detailed_origin_growth"
+                    }
+                  },
+                  "Property": "group_label"
+                }
+              },
+              "queryRef": "gold_detailed_origin_growth.group_label",
+              "nativeQueryRef": "group_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_detailed_origin_growth"
+                    }
+                  },
+                  "Property": "parent_group"
+                }
+              },
+              "queryRef": "gold_detailed_origin_growth.parent_group",
+              "nativeQueryRef": "parent_group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_detailed_origin_growth"
+                    }
+                  },
+                  "Property": "population"
+                }
+              },
+              "queryRef": "gold_detailed_origin_growth.population",
+              "nativeQueryRef": "population"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_detailed_origin_growth"
+                    }
+                  },
+                  "Property": "yoy_pct"
+                }
+              },
+              "queryRef": "gold_detailed_origin_growth.yoy_pct",
+              "nativeQueryRef": "yoy_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_detailed_origin_growth"
+                    }
+                  },
+                  "Property": "z_score"
+                }
+              },
+              "queryRef": "gold_detailed_origin_growth.z_score",
+              "nativeQueryRef": "z_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_detailed_origin_growth"
+                    }
+                  },
+                  "Property": "is_significant_90"
+                }
+              },
+              "queryRef": "gold_detailed_origin_growth.is_significant_90",
+              "nativeQueryRef": "is_significant_90"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detailed groups with MOE significance test (90%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

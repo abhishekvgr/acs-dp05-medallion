@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table gold_kpi_scorecard
+ref table gold_population_housing_trend
+ref table gold_age_structure_trend
+ref table gold_race_ethnicity_trend
+ref table gold_diversity_index_trend
+ref table gold_detailed_origin_growth
+ref table gold_sex_ratio_trend
+ref table gold_voting_age_citizen_trend
+ref table ops_benchmark_runs
+ref table ops_benchmark_build
+ref table ops_benchmark_deploy
+ref table ops_benchmark_summary
+ref table ops_tool_scorecard
