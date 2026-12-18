@@ -1,0 +1,38 @@
+# Databricks Asset Bundle for the DP05 medallion pipeline.
+#
+#   databricks bundle validate
+#   databricks bundle deploy            # uploads src/, ../source, ../contracts and creates the job
+#   databricks bundle run dp05_medallion
+#
+# Everything runs on serverless compute, so there is no cluster to size or
+# keep warm, which matters a lot for a ~300-row dataset.
+bundle:
+  name: acs_dp05_medallion
+
+include:
+  - resources/*.yml
+
+# Ship the shared source workbooks, measure catalog and gold contract with the
+# code, so a deploy is fully self-contained (no manual uploads).
+sync:
+  paths:
+    - ./src
+    - ../source
+    - ../contracts
+
+variables:
+  catalog:
+    description: Unity Catalog catalog that holds the bronze/silver/gold schemas.
+    default: acs_dp05
+  survey_years:
+    description: Comma-separated ACS vintages to process.
+    default: "2023,2024,2025"
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    variables:
+      catalog: acs_dp05_prod

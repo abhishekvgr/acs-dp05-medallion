@@ -13,8 +13,9 @@ What this module deliberately does NOT do:
     Bronze is a faithful copy of the source; interpretation belongs in Silver
     where it can be tested and changed without re-ingesting.
 
-The same file is vendored into fabric/ and databricks/ so each sub-project is
-self-contained. If you change parsing rules here, change them there too.
+This file is vendored byte-for-byte into databricks/src/common/ and the Fabric
+bronze notebook so each sub-project stays self-contained. CI fails if the
+copies drift, so change all of them together.
 """
 
 from __future__ import annotations
