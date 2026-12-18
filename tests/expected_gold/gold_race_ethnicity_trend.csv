@@ -1,0 +1,25 @@
+survey_year,base_year,measure_code,group_label,sort_order,population,moe,share_pct,share_pp_change_yoy,population_yoy_pct,population_cagr_pct
+2023,2023,HISPANIC_ANY_RACE,Hispanic or Latino (any race),860,65140277,8848,19.4498,,,
+2023,2023,NH_AIAN,"American Indian & Alaska Native, not Hispanic",940,1733272,16041,0.5175,,,
+2023,2023,NH_ASIAN,"Asian, not Hispanic",950,19769752,44702,5.9029,,,
+2023,2023,NH_BLACK,"Black, not Hispanic",930,39569312,95079,11.8147,,,
+2023,2023,NH_NHPI,"Native Hawaiian & Pacific Islander, not Hispanic",960,592077,19817,0.1768,,,
+2023,2023,NH_SOR,"Some other race, not Hispanic",970,1949065,39660,0.5820,,,
+2023,2023,NH_TWO_PLUS,"Two or more races, not Hispanic",980,14813501,122033,4.4231,,,
+2023,2023,NH_WHITE,"White, not Hispanic",920,191347640,60466,57.1332,,,
+2024,2023,HISPANIC_ANY_RACE,Hispanic or Latino (any race),860,68013553,8596,19.9975,0.5477,4.4109,4.4109
+2024,2023,NH_AIAN,"American Indian & Alaska Native, not Hispanic",940,1768838,19995,0.5201,0.0026,2.0520,2.0520
+2024,2023,NH_ASIAN,"Asian, not Hispanic",950,21036558,47044,6.1852,0.2823,6.4078,6.4078
+2024,2023,NH_BLACK,"Black, not Hispanic",930,39959479,99682,11.7490,-0.0658,0.9860,0.9860
+2024,2023,NH_NHPI,"Native Hawaiian & Pacific Islander, not Hispanic",960,581100,15282,0.1709,-0.0059,-1.8540,-1.8540
+2024,2023,NH_SOR,"Some other race, not Hispanic",970,1852889,48900,0.5448,-0.0372,-4.9345,-4.9345
+2024,2023,NH_TWO_PLUS,"Two or more races, not Hispanic",980,15515949,121383,4.5620,0.1390,4.7419,4.7419
+2024,2023,NH_WHITE,"White, not Hispanic",920,191382624,50356,56.2706,-0.8626,0.0183,0.0183
+2025,2023,HISPANIC_ANY_RACE,Hispanic or Latino (any race),860,69975516,13272,20.4736,0.4761,2.8847,3.6450
+2025,2023,NH_AIAN,"American Indian & Alaska Native, not Hispanic",940,2208877,27021,0.6463,0.1262,24.8773,12.8892
+2025,2023,NH_ASIAN,"Asian, not Hispanic",950,22096709,58342,6.4651,0.2799,5.0396,5.7215
+2025,2023,NH_BLACK,"Black, not Hispanic",930,40096453,106158,11.7315,-0.0175,0.3428,0.6639
+2025,2023,NH_NHPI,"Native Hawaiian & Pacific Islander, not Hispanic",960,657713,21481,0.1924,0.0216,13.1841,5.3972
+2025,2023,NH_SOR,"Some other race, not Hispanic",970,1865864,50689,0.5459,0.0011,0.7003,-2.1577
+2025,2023,NH_TWO_PLUS,"Two or more races, not Hispanic",980,16924696,136946,4.9519,0.3898,9.0793,6.8886
+2025,2023,NH_WHITE,"White, not Hispanic",920,187959031,58338,54.9934,-1.2773,-1.7889,-0.8894

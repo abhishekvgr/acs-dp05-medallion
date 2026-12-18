@@ -1,0 +1,27 @@
+stack,phase,step,run_number,run_type,started_at,ended_at,duration_sec,rows_processed,source,status,notes
+airflow_dbt,run,validate,1,cold,2026-12-18T05:51:22.731Z,2026-12-18T05:51:22.777Z,0.05,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:22.190449+00:00; tasks=1
+airflow_dbt,run,silver,1,cold,2026-12-18T05:51:24.860Z,2026-12-18T05:51:28.692Z,3.83,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:22.190449+00:00; tasks=2
+airflow_dbt,run,gold,1,cold,2026-12-18T05:51:28.763Z,2026-12-18T05:51:30.524Z,1.76,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:22.190449+00:00; tasks=1
+airflow_dbt,run,export,1,cold,2026-12-18T05:51:30.832Z,2026-12-18T05:51:30.998Z,0.17,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:22.190449+00:00; tasks=1
+airflow_dbt,run,bronze,1,cold,2026-12-18T05:51:23.801Z,2026-12-18T05:51:24.042Z,0.24,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:22.190449+00:00; tasks=3
+airflow_dbt,run,end_to_end,1,cold,2026-12-18T05:51:22.651Z,2026-12-18T05:51:31.016Z,8.37,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:22.190449+00:00
+airflow_dbt,run,validate,2,warm,2026-12-18T05:51:31.400Z,2026-12-18T05:51:31.444Z,0.04,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:31.279196+00:00; tasks=1
+airflow_dbt,run,silver,2,warm,2026-12-18T05:51:32.845Z,2026-12-18T05:51:36.666Z,3.82,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:31.279196+00:00; tasks=2
+airflow_dbt,run,gold,2,warm,2026-12-18T05:51:36.798Z,2026-12-18T05:51:38.628Z,1.83,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:31.279196+00:00; tasks=1
+airflow_dbt,run,export,2,warm,2026-12-18T05:51:38.856Z,2026-12-18T05:51:39.019Z,0.16,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:31.279196+00:00; tasks=1
+airflow_dbt,run,bronze,2,warm,2026-12-18T05:51:31.781Z,2026-12-18T05:51:32.008Z,0.23,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:31.279196+00:00; tasks=3
+airflow_dbt,run,end_to_end,2,warm,2026-12-18T05:51:31.335Z,2026-12-18T05:51:39.843Z,8.51,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:31.279196+00:00
+airflow_dbt,run,validate,3,warm,2026-12-18T05:51:40.953Z,2026-12-18T05:51:40.998Z,0.04,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:40.362133+00:00; tasks=1
+airflow_dbt,run,silver,3,warm,2026-12-18T05:51:41.780Z,2026-12-18T05:51:45.655Z,3.87,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:40.362133+00:00; tasks=2
+airflow_dbt,run,gold,3,warm,2026-12-18T05:51:45.928Z,2026-12-18T05:51:47.682Z,1.75,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:40.362133+00:00; tasks=1
+airflow_dbt,run,export,3,warm,2026-12-18T05:51:47.833Z,2026-12-18T05:51:48.002Z,0.17,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:40.362133+00:00; tasks=1
+airflow_dbt,run,bronze,3,warm,2026-12-18T05:51:41.409Z,2026-12-18T05:51:41.661Z,0.25,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:40.362133+00:00; tasks=3
+airflow_dbt,run,end_to_end,3,warm,2026-12-18T05:51:40.877Z,2026-12-18T05:51:48.874Z,8.0,,platform_api,success,dag_run_id=manual__2026-12-18T05:51:40.362133+00:00
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_kpi_scorecard: 0 differences vs expected_gold
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_population_housing_trend: 0 differences vs expected_gold
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_age_structure_trend: 0 differences vs expected_gold
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_race_ethnicity_trend: 0 differences vs expected_gold
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_diversity_index_trend: 0 differences vs expected_gold
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_detailed_origin_growth: 0 differences vs expected_gold
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_sex_ratio_trend: 0 differences vs expected_gold
+airflow_dbt,run,gold_parity,,,2026-12-18T05:52:14Z,2026-12-18T05:52:14Z,,,compare_gold_outputs,pass,gold_voting_age_citizen_trend: 0 differences vs expected_gold

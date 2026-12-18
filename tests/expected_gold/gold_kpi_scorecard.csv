@@ -1,0 +1,4 @@
+survey_year,persons_per_housing_unit,persons_per_housing_unit_yoy_change,total_population,population_yoy_pct,total_housing_units,housing_units_yoy_pct,median_age,sex_ratio_males_per_100_females,working_age_population_18_64,youth_dependency_ratio,old_age_dependency_ratio,total_dependency_ratio,aging_index,hispanic_share_pct,diversity_index,citizen_voting_age_population,cvap_share_of_adults_pct
+2023,2.3045,,334914896,,145333462,,39.2000,98.0000,202959404,35.7946,29.2211,65.0157,81.6357,19.4498,0.6163,241601029,92.1204
+2024,2.3178,0.0133,340110990,1.5515,146740964,0.9685,39.2000,97.9000,205936395,35.4135,29.7399,65.1534,83.9790,19.9975,0.6236,245275126,91.8009
+2025,2.3058,-0.0120,341784859,0.4922,148228967,1.0140,39.5000,96.4000,205320690,34.9157,31.5482,66.4639,90.3554,20.4736,0.6352,249178715,92.2557

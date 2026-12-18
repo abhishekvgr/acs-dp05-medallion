@@ -1,0 +1,6 @@
+stack,phase,step,run_number,run_type,started_at,ended_at,duration_sec,rows_processed,source,status,notes
+shared,build,scaffold_parser_catalog,,,2026-12-18T05:39:52.000Z,2026-12-18T05:43:40.000Z,228.0,,wallclock,success,"repo scaffold, xlsx parser (indent hierarchy), measure catalog generator"
+airflow_dbt,build,bronze_layer,,,2026-12-18T05:43:40.000Z,2026-12-18T05:46:00.000Z,140.0,325,wallclock,success,"COPY loader, compose stack, image build; bronze green (99/113/113)"
+airflow_dbt,build,silver_layer,,,2026-12-18T05:46:11.000Z,2026-12-18T05:47:10.000Z,59.0,298,wallclock,success,"staging, label-path rebuild, 3 dims + fact, 25 tests; green first run"
+airflow_dbt,build,gold_layer,,,2026-12-18T05:47:14.000Z,2026-12-18T05:48:36.000Z,82.0,178,wallclock,success,8 gold marts + tests; green
+airflow_dbt,build,orchestration_dag,,,2026-12-18T05:48:36.000Z,2026-12-18T05:51:21.000Z,165.0,,wallclock,success,"TaskFlow DAG, mapped bronze, dbt per layer, gold export, REST collector; 1 fix (psycopg3 COPY API)"

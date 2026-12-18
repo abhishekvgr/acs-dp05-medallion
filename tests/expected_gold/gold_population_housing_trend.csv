@@ -1,0 +1,4 @@
+survey_year,base_year,total_population,population_yoy_change,population_yoy_pct,population_index,population_cagr_pct,total_housing_units,housing_units_yoy_change,housing_units_yoy_pct,housing_units_index,housing_units_cagr_pct,housing_gap_pp,persons_per_housing_unit
+2023,2023,334914896,,,100.0000,,145333462,,,100.0000,,,2.3045
+2024,2023,340110990,5196094,1.5515,101.5515,1.5515,146740964,1407502,0.9685,100.9685,0.9685,0.5830,2.3178
+2025,2023,341784859,1673869,0.4922,102.0513,1.0204,148228967,1488003,1.0140,101.9923,0.9912,-0.5219,2.3058

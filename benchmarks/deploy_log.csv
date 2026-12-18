@@ -1,0 +1,3 @@
+stack,phase,step,run_number,run_type,started_at,ended_at,duration_sec,rows_processed,source,status,notes
+airflow_dbt,deploy,docker_image_build,,cold,2026-12-18T05:44:11.768Z,2026-12-18T05:44:55.760Z,43.99,,wallclock,success,docker compose build
+airflow_dbt,deploy,compose_up_until_healthy,,cold,2026-12-18T05:45:25.962Z,2026-12-18T05:45:50.233Z,24.27,,wallclock,success,docker compose up -d; wait for /api/v2/monitor/health
