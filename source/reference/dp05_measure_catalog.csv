@@ -1,0 +1,105 @@
+measure_code,label_path,measure_label,display_label,section,parent_measure_code,hierarchy_level,measure_type,unit,analytic_group,age_min,age_max,sort_order,first_available_year
+POP_TOTAL,SEX AND AGE > Total population,Total population,Total population,SEX AND AGE,,1,count,persons,population_total,,,10,2023
+POP_MALE,SEX AND AGE > Total population > Male,Male,Male,SEX AND AGE,POP_TOTAL,2,count,persons,sex,,,20,2023
+POP_FEMALE,SEX AND AGE > Total population > Female,Female,Female,SEX AND AGE,POP_TOTAL,2,count,persons,sex,,,30,2023
+SEX_RATIO_TOTAL,SEX AND AGE > Total population > Sex ratio (males per 100 females),Sex ratio (males per 100 females),Sex ratio (males per 100 females),SEX AND AGE,POP_TOTAL,2,ratio,males_per_100_females,sex_ratio,,,40,2023
+AGE_00_04,SEX AND AGE > Total population > Under 5 years,Under 5 years,0-4,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,0,4,50,2023
+AGE_05_09,SEX AND AGE > Total population > 5 to 9 years,5 to 9 years,5-9,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,5,9,60,2023
+AGE_10_14,SEX AND AGE > Total population > 10 to 14 years,10 to 14 years,10-14,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,10,14,70,2023
+AGE_15_19,SEX AND AGE > Total population > 15 to 19 years,15 to 19 years,15-19,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,15,19,80,2023
+AGE_20_24,SEX AND AGE > Total population > 20 to 24 years,20 to 24 years,20-24,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,20,24,90,2023
+AGE_25_34,SEX AND AGE > Total population > 25 to 34 years,25 to 34 years,25-34,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,25,34,100,2023
+AGE_35_44,SEX AND AGE > Total population > 35 to 44 years,35 to 44 years,35-44,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,35,44,110,2023
+AGE_45_54,SEX AND AGE > Total population > 45 to 54 years,45 to 54 years,45-54,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,45,54,120,2023
+AGE_55_59,SEX AND AGE > Total population > 55 to 59 years,55 to 59 years,55-59,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,55,59,130,2023
+AGE_60_64,SEX AND AGE > Total population > 60 to 64 years,60 to 64 years,60-64,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,60,64,140,2023
+AGE_65_74,SEX AND AGE > Total population > 65 to 74 years,65 to 74 years,65-74,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,65,74,150,2023
+AGE_75_84,SEX AND AGE > Total population > 75 to 84 years,75 to 84 years,75-84,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,75,84,160,2023
+AGE_85_PLUS,SEX AND AGE > Total population > 85 years and over,85 years and over,85+,SEX AND AGE,POP_TOTAL,2,count,persons,age_band,85,,170,2023
+MEDIAN_AGE,SEX AND AGE > Total population > Median age (years),Median age (years),Median age (years),SEX AND AGE,POP_TOTAL,2,median,years,median_age,,,180,2023
+AGE_UNDER_18,SEX AND AGE > Total population > Under 18 years,Under 18 years,Under 18 years,SEX AND AGE,POP_TOTAL,2,count,persons,age_threshold,0,17,190,2023
+AGE_16_PLUS,SEX AND AGE > Total population > 16 years and over,16 years and over,16 years and over,SEX AND AGE,POP_TOTAL,2,count,persons,age_threshold,16,,200,2023
+AGE_18_PLUS,SEX AND AGE > Total population > 18 years and over,18 years and over,18 years and over,SEX AND AGE,POP_TOTAL,2,count,persons,age_threshold,18,,210,2023
+AGE_21_PLUS,SEX AND AGE > Total population > 21 years and over,21 years and over,21 years and over,SEX AND AGE,POP_TOTAL,2,count,persons,age_threshold,21,,220,2023
+AGE_62_PLUS,SEX AND AGE > Total population > 62 years and over,62 years and over,62 years and over,SEX AND AGE,POP_TOTAL,2,count,persons,age_threshold,62,,230,2023
+AGE_65_PLUS,SEX AND AGE > Total population > 65 years and over,65 years and over,65 years and over,SEX AND AGE,POP_TOTAL,2,count,persons,age_threshold,65,,240,2023
+AGE_18_PLUS_MALE,SEX AND AGE > Total population > 18 years and over > Male,Male,Male,SEX AND AGE,AGE_18_PLUS,3,count,persons,sex_by_age,18,,250,2023
+AGE_18_PLUS_FEMALE,SEX AND AGE > Total population > 18 years and over > Female,Female,Female,SEX AND AGE,AGE_18_PLUS,3,count,persons,sex_by_age,18,,260,2023
+SEX_RATIO_18_PLUS,SEX AND AGE > Total population > 18 years and over > Sex ratio (males per 100 females),Sex ratio (males per 100 females),Sex ratio (males per 100 females),SEX AND AGE,AGE_18_PLUS,3,ratio,males_per_100_females,sex_ratio,18,,270,2023
+AGE_65_PLUS_MALE,SEX AND AGE > Total population > 65 years and over > Male,Male,Male,SEX AND AGE,AGE_65_PLUS,3,count,persons,sex_by_age,65,,280,2023
+AGE_65_PLUS_FEMALE,SEX AND AGE > Total population > 65 years and over > Female,Female,Female,SEX AND AGE,AGE_65_PLUS,3,count,persons,sex_by_age,65,,290,2023
+SEX_RATIO_65_PLUS,SEX AND AGE > Total population > 65 years and over > Sex ratio (males per 100 females),Sex ratio (males per 100 females),Sex ratio (males per 100 females),SEX AND AGE,AGE_65_PLUS,3,ratio,males_per_100_females,sex_ratio,65,,300,2023
+RACE_UNIVERSE,RACE > Total population,Total population,Total population,RACE,,1,count,persons,race_universe,,,310,2023
+RACE_ONE,RACE > Total population > One race,One race,One race,RACE,RACE_UNIVERSE,2,count,persons,race_count,,,320,2023
+RACE_TWO_PLUS,RACE > Total population > Two or More Races,Two or More Races,Two or More Races,RACE,RACE_UNIVERSE,2,count,persons,race_count,,,330,2023
+RACE_WHITE,RACE > Total population > One race > White,White,White,RACE,RACE_ONE,3,count,persons,race_alone,,,340,2023
+RACE_BLACK,RACE > Total population > One race > Black or African American,Black or African American,Black or African American,RACE,RACE_ONE,3,count,persons,race_alone,,,350,2023
+RACE_AIAN,RACE > Total population > One race > American Indian and Alaska Native,American Indian and Alaska Native,American Indian and Alaska Native,RACE,RACE_ONE,3,count,persons,race_alone,,,360,2023
+RACE_ASIAN,RACE > Total population > One race > Asian,Asian,Asian,RACE,RACE_ONE,3,count,persons,race_alone,,,370,2023
+RACE_NHPI,RACE > Total population > One race > Native Hawaiian and Other Pacific Islander,Native Hawaiian and Other Pacific Islander,Native Hawaiian and Other Pacific Islander,RACE,RACE_ONE,3,count,persons,race_alone,,,380,2023
+RACE_SOR,RACE > Total population > One race > Some Other Race,Some Other Race,Some Other Race,RACE,RACE_ONE,3,count,persons,race_alone,,,390,2023
+WHITE_EGYPTIAN,RACE > Total population > One race > White > Egyptian,Egyptian,Egyptian,RACE,RACE_WHITE,4,count,persons,detailed_origin,,,400,2024
+WHITE_ENGLISH,RACE > Total population > One race > White > English,English,English,RACE,RACE_WHITE,4,count,persons,detailed_origin,,,410,2024
+WHITE_GERMAN,RACE > Total population > One race > White > German,German,German,RACE,RACE_WHITE,4,count,persons,detailed_origin,,,420,2024
+WHITE_IRISH,RACE > Total population > One race > White > Irish,Irish,Irish,RACE,RACE_WHITE,4,count,persons,detailed_origin,,,430,2024
+WHITE_ITALIAN,RACE > Total population > One race > White > Italian,Italian,Italian,RACE,RACE_WHITE,4,count,persons,detailed_origin,,,440,2024
+WHITE_LEBANESE,RACE > Total population > One race > White > Lebanese,Lebanese,Lebanese,RACE,RACE_WHITE,4,count,persons,detailed_origin,,,450,2024
+WHITE_OTHER,RACE > Total population > One race > White > Other White,Other White,Other White,RACE,RACE_WHITE,4,count,persons,detailed_origin,,,460,2024
+BLACK_AFRICAN_AMERICAN,RACE > Total population > One race > Black or African American > African American,African American,African American,RACE,RACE_BLACK,4,count,persons,detailed_origin,,,470,2024
+BLACK_ETHIOPIAN,RACE > Total population > One race > Black or African American > Ethiopian,Ethiopian,Ethiopian,RACE,RACE_BLACK,4,count,persons,detailed_origin,,,480,2024
+BLACK_HAITIAN,RACE > Total population > One race > Black or African American > Haitian,Haitian,Haitian,RACE,RACE_BLACK,4,count,persons,detailed_origin,,,490,2024
+BLACK_JAMAICAN,RACE > Total population > One race > Black or African American > Jamaican,Jamaican,Jamaican,RACE,RACE_BLACK,4,count,persons,detailed_origin,,,500,2024
+BLACK_NIGERIAN,RACE > Total population > One race > Black or African American > Nigerian,Nigerian,Nigerian,RACE,RACE_BLACK,4,count,persons,detailed_origin,,,510,2024
+BLACK_SOMALI,RACE > Total population > One race > Black or African American > Somali,Somali,Somali,RACE,RACE_BLACK,4,count,persons,detailed_origin,,,520,2024
+BLACK_OTHER,RACE > Total population > One race > Black or African American > Other Black or African American,Other Black or African American,Other Black or African American,RACE,RACE_BLACK,4,count,persons,detailed_origin,,,530,2024
+AIAN_AZTEC,RACE > Total population > One race > American Indian and Alaska Native > Aztec,Aztec,Aztec,RACE,RACE_AIAN,4,count,persons,detailed_origin,,,540,2023
+AIAN_BLACKFEET,RACE > Total population > One race > American Indian and Alaska Native > Blackfeet Tribe of the Blackfeet Indian Reservation of Montana,Blackfeet Tribe of the Blackfeet Indian Reservation of Montana,Blackfeet Tribe of the Blackfeet Indian Reservation of Montana,RACE,RACE_AIAN,4,count,persons,detailed_origin,,,550,2023
+AIAN_MAYA,RACE > Total population > One race > American Indian and Alaska Native > Maya,Maya,Maya,RACE,RACE_AIAN,4,count,persons,detailed_origin,,,560,2023
+AIAN_BARROW_INUPIAT,RACE > Total population > One race > American Indian and Alaska Native > Native Village of Barrow Inupiat Traditional Government,Native Village of Barrow Inupiat Traditional Government,Native Village of Barrow Inupiat Traditional Government,RACE,RACE_AIAN,4,count,persons,detailed_origin,,,570,2023
+AIAN_NAVAJO,RACE > Total population > One race > American Indian and Alaska Native > Navajo Nation,Navajo Nation,Navajo Nation,RACE,RACE_AIAN,4,count,persons,detailed_origin,,,580,2023
+AIAN_NOME_ESKIMO,RACE > Total population > One race > American Indian and Alaska Native > Nome Eskimo Community,Nome Eskimo Community,Nome Eskimo Community,RACE,RACE_AIAN,4,count,persons,detailed_origin,,,590,2023
+AIAN_OTHER,RACE > Total population > One race > American Indian and Alaska Native > Other American Indian and Alaska Native,Other American Indian and Alaska Native,Other American Indian and Alaska Native,RACE,RACE_AIAN,4,count,persons,detailed_origin,,,600,2023
+ASIAN_INDIAN,RACE > Total population > One race > Asian > Asian Indian,Asian Indian,Asian Indian,RACE,RACE_ASIAN,4,count,persons,detailed_origin,,,610,2023
+ASIAN_CHINESE,RACE > Total population > One race > Asian > Chinese,Chinese,Chinese,RACE,RACE_ASIAN,4,count,persons,detailed_origin,,,620,2023
+ASIAN_FILIPINO,RACE > Total population > One race > Asian > Filipino,Filipino,Filipino,RACE,RACE_ASIAN,4,count,persons,detailed_origin,,,630,2023
+ASIAN_JAPANESE,RACE > Total population > One race > Asian > Japanese,Japanese,Japanese,RACE,RACE_ASIAN,4,count,persons,detailed_origin,,,640,2023
+ASIAN_KOREAN,RACE > Total population > One race > Asian > Korean,Korean,Korean,RACE,RACE_ASIAN,4,count,persons,detailed_origin,,,650,2023
+ASIAN_VIETNAMESE,RACE > Total population > One race > Asian > Vietnamese,Vietnamese,Vietnamese,RACE,RACE_ASIAN,4,count,persons,detailed_origin,,,660,2023
+ASIAN_OTHER,RACE > Total population > One race > Asian > Other Asian,Other Asian,Other Asian,RACE,RACE_ASIAN,4,count,persons,detailed_origin,,,670,2023
+NHPI_CHAMORRO,RACE > Total population > One race > Native Hawaiian and Other Pacific Islander > Chamorro,Chamorro,Chamorro,RACE,RACE_NHPI,4,count,persons,detailed_origin,,,680,2023
+NHPI_NATIVE_HAWAIIAN,RACE > Total population > One race > Native Hawaiian and Other Pacific Islander > Native Hawaiian,Native Hawaiian,Native Hawaiian,RACE,RACE_NHPI,4,count,persons,detailed_origin,,,690,2023
+NHPI_SAMOAN,RACE > Total population > One race > Native Hawaiian and Other Pacific Islander > Samoan,Samoan,Samoan,RACE,RACE_NHPI,4,count,persons,detailed_origin,,,700,2023
+NHPI_OTHER,RACE > Total population > One race > Native Hawaiian and Other Pacific Islander > Other Native Hawaiian and Other Pacific Islander,Other Native Hawaiian and Other Pacific Islander,Other Native Hawaiian and Other Pacific Islander,RACE,RACE_NHPI,4,count,persons,detailed_origin,,,710,2023
+MULTI_WHITE_BLACK,RACE > Total population > Two or More Races > White and Black or African American,White and Black or African American,White and Black or African American,RACE,RACE_TWO_PLUS,3,count,persons,race_multi_combo,,,720,2023
+MULTI_WHITE_AIAN,RACE > Total population > Two or More Races > White and American Indian and Alaska Native,White and American Indian and Alaska Native,White and American Indian and Alaska Native,RACE,RACE_TWO_PLUS,3,count,persons,race_multi_combo,,,730,2023
+MULTI_WHITE_ASIAN,RACE > Total population > Two or More Races > White and Asian,White and Asian,White and Asian,RACE,RACE_TWO_PLUS,3,count,persons,race_multi_combo,,,740,2023
+MULTI_WHITE_SOR,RACE > Total population > Two or More Races > White and Some Other Race,White and Some Other Race,White and Some Other Race,RACE,RACE_TWO_PLUS,3,count,persons,race_multi_combo,,,750,2023
+MULTI_BLACK_AIAN,RACE > Total population > Two or More Races > Black or African American and American Indian and Alaska Native,Black or African American and American Indian and Alaska Native,Black or African American and American Indian and Alaska Native,RACE,RACE_TWO_PLUS,3,count,persons,race_multi_combo,,,760,2023
+MULTI_BLACK_SOR,RACE > Total population > Two or More Races > Black or African American and Some Other Race,Black or African American and Some Other Race,Black or African American and Some Other Race,RACE,RACE_TWO_PLUS,3,count,persons,race_multi_combo,,,770,2023
+RACE_AOIC_UNIVERSE,Race alone or in combination with one or more other races > Total population,Total population,Total population,Race alone or in combination with one or more other races,,1,count,persons,race_aoic_universe,,,780,2023
+RACE_AOIC_WHITE,Race alone or in combination with one or more other races > Total population > White,White,White,Race alone or in combination with one or more other races,RACE_AOIC_UNIVERSE,2,count,persons,race_alone_or_combo,,,790,2023
+RACE_AOIC_BLACK,Race alone or in combination with one or more other races > Total population > Black or African American,Black or African American,Black or African American,Race alone or in combination with one or more other races,RACE_AOIC_UNIVERSE,2,count,persons,race_alone_or_combo,,,800,2023
+RACE_AOIC_AIAN,Race alone or in combination with one or more other races > Total population > American Indian and Alaska Native,American Indian and Alaska Native,American Indian and Alaska Native,Race alone or in combination with one or more other races,RACE_AOIC_UNIVERSE,2,count,persons,race_alone_or_combo,,,810,2023
+RACE_AOIC_ASIAN,Race alone or in combination with one or more other races > Total population > Asian,Asian,Asian,Race alone or in combination with one or more other races,RACE_AOIC_UNIVERSE,2,count,persons,race_alone_or_combo,,,820,2023
+RACE_AOIC_NHPI,Race alone or in combination with one or more other races > Total population > Native Hawaiian and Other Pacific Islander,Native Hawaiian and Other Pacific Islander,Native Hawaiian and Other Pacific Islander,Race alone or in combination with one or more other races,RACE_AOIC_UNIVERSE,2,count,persons,race_alone_or_combo,,,830,2023
+RACE_AOIC_SOR,Race alone or in combination with one or more other races > Total population > Some Other Race,Some Other Race,Some Other Race,Race alone or in combination with one or more other races,RACE_AOIC_UNIVERSE,2,count,persons,race_alone_or_combo,,,840,2023
+HISP_UNIVERSE,HISPANIC OR LATINO AND RACE > Total population,Total population,Total population,HISPANIC OR LATINO AND RACE,,1,count,persons,hispanic_universe,,,850,2023
+HISPANIC_ANY_RACE,HISPANIC OR LATINO AND RACE > Total population > Hispanic or Latino (of any race),Hispanic or Latino (of any race),Hispanic or Latino (any race),HISPANIC OR LATINO AND RACE,HISP_UNIVERSE,2,count,persons,ethnicity_exclusive,,,860,2023
+HISP_MEXICAN,HISPANIC OR LATINO AND RACE > Total population > Hispanic or Latino (of any race) > Mexican,Mexican,Mexican,HISPANIC OR LATINO AND RACE,HISPANIC_ANY_RACE,3,count,persons,detailed_origin,,,870,2023
+HISP_PUERTO_RICAN,HISPANIC OR LATINO AND RACE > Total population > Hispanic or Latino (of any race) > Puerto Rican,Puerto Rican,Puerto Rican,HISPANIC OR LATINO AND RACE,HISPANIC_ANY_RACE,3,count,persons,detailed_origin,,,880,2023
+HISP_CUBAN,HISPANIC OR LATINO AND RACE > Total population > Hispanic or Latino (of any race) > Cuban,Cuban,Cuban,HISPANIC OR LATINO AND RACE,HISPANIC_ANY_RACE,3,count,persons,detailed_origin,,,890,2023
+HISP_OTHER,HISPANIC OR LATINO AND RACE > Total population > Hispanic or Latino (of any race) > Other Hispanic or Latino,Other Hispanic or Latino,Other Hispanic or Latino,HISPANIC OR LATINO AND RACE,HISPANIC_ANY_RACE,3,count,persons,detailed_origin,,,900,2023
+NOT_HISPANIC,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino,Not Hispanic or Latino,Not Hispanic or Latino,HISPANIC OR LATINO AND RACE,HISP_UNIVERSE,2,count,persons,hispanic_split,,,910,2023
+NH_WHITE,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > White alone,White alone,"White, not Hispanic",HISPANIC OR LATINO AND RACE,NOT_HISPANIC,3,count,persons,ethnicity_exclusive,,,920,2023
+NH_BLACK,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > Black or African American alone,Black or African American alone,"Black, not Hispanic",HISPANIC OR LATINO AND RACE,NOT_HISPANIC,3,count,persons,ethnicity_exclusive,,,930,2023
+NH_AIAN,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > American Indian and Alaska Native alone,American Indian and Alaska Native alone,"American Indian & Alaska Native, not Hispanic",HISPANIC OR LATINO AND RACE,NOT_HISPANIC,3,count,persons,ethnicity_exclusive,,,940,2023
+NH_ASIAN,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > Asian alone,Asian alone,"Asian, not Hispanic",HISPANIC OR LATINO AND RACE,NOT_HISPANIC,3,count,persons,ethnicity_exclusive,,,950,2023
+NH_NHPI,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > Native Hawaiian and Other Pacific Islander alone,Native Hawaiian and Other Pacific Islander alone,"Native Hawaiian & Pacific Islander, not Hispanic",HISPANIC OR LATINO AND RACE,NOT_HISPANIC,3,count,persons,ethnicity_exclusive,,,960,2023
+NH_SOR,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > Some Other Race alone,Some Other Race alone,"Some other race, not Hispanic",HISPANIC OR LATINO AND RACE,NOT_HISPANIC,3,count,persons,ethnicity_exclusive,,,970,2023
+NH_TWO_PLUS,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > Two or More Races,Two or More Races,"Two or more races, not Hispanic",HISPANIC OR LATINO AND RACE,NOT_HISPANIC,3,count,persons,ethnicity_exclusive,,,980,2023
+NH_TWO_PLUS_INCL_SOR,HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > Two or More Races > Two races including Some Other Race,Two races including Some Other Race,Two races including Some Other Race,HISPANIC OR LATINO AND RACE,NH_TWO_PLUS,4,count,persons,race_multi_detail,,,990,2023
+NH_TWO_PLUS_EXCL_SOR,"HISPANIC OR LATINO AND RACE > Total population > Not Hispanic or Latino > Two or More Races > Two races excluding Some Other Race, and three or more races","Two races excluding Some Other Race, and three or more races","Two races excluding Some Other Race, and three or more races",HISPANIC OR LATINO AND RACE,NH_TWO_PLUS,4,count,persons,race_multi_detail,,,1000,2023
+HOUSING_UNITS_TOTAL,Total housing units,Total housing units,Total housing units,Total housing units,,0,count,housing_units,housing,,,1010,2023
+CVAP_TOTAL,"CITIZEN, VOTING AGE POPULATION > Citizen, 18 and over population","Citizen, 18 and over population","Citizen, 18 and over population","CITIZEN, VOTING AGE POPULATION",,1,count,persons,cvap,18,,1020,2023
+CVAP_MALE,"CITIZEN, VOTING AGE POPULATION > Citizen, 18 and over population > Male",Male,Male,"CITIZEN, VOTING AGE POPULATION",CVAP_TOTAL,2,count,persons,cvap,18,,1030,2023
+CVAP_FEMALE,"CITIZEN, VOTING AGE POPULATION > Citizen, 18 and over population > Female",Female,Female,"CITIZEN, VOTING AGE POPULATION",CVAP_TOTAL,2,count,persons,cvap,18,,1040,2023
