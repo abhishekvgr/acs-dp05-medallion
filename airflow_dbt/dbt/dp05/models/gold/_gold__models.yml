@@ -1,0 +1,83 @@
+version: 2
+
+# Column names, types and grain here are mirrored in contracts/gold_contract.yml,
+# which the Fabric and Databricks notebooks are built against.
+
+models:
+  - name: gold_kpi_scorecard
+    description: "One row per year: North Star (persons per housing unit) + supporting KPIs."
+    columns:
+      - name: survey_year
+        data_tests: [unique, not_null]
+      - name: persons_per_housing_unit
+        description: "NORTH STAR. Total population / total housing units."
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: {min_value: 1, max_value: 5}
+      - name: diversity_index
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 1}
+
+  - name: gold_population_housing_trend
+    description: Population vs housing stock growth, indexed to the base year, with the housing gap.
+    columns:
+      - name: survey_year
+        data_tests: [unique, not_null]
+      - name: housing_gap_pp
+        description: Population YoY % minus housing-unit YoY %. Positive = housing falling behind.
+
+  - name: gold_age_structure_trend
+    description: Population by DP05 age band and year, with shares and pp changes.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [survey_year, measure_code]
+    columns:
+      - name: life_stage
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Youth (0-19)', 'Working age (20-64)', 'Seniors (65+)']
+
+  - name: gold_race_ethnicity_trend
+    description: Mutually exclusive Hispanic-origin x race composition by year.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [survey_year, measure_code]
+
+  - name: gold_diversity_index_trend
+    description: Simpson diversity index and effective number of groups by year.
+    columns:
+      - name: survey_year
+        data_tests: [unique, not_null]
+      - name: group_count
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [8]
+
+  - name: gold_detailed_origin_growth
+    description: YoY growth of detailed origin groups with MOE-based significance testing.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [survey_year, measure_code]
+    columns:
+      - name: is_significant_90
+        description: "|z| > 1.645 using SE_diff = sqrt(MOE1^2 + MOE2^2) / 1.645."
+
+  - name: gold_sex_ratio_trend
+    description: Sex ratio by population segment (all ages, 18+, 65+).
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [survey_year, population_segment]
+
+  - name: gold_voting_age_citizen_trend
+    description: Citizen voting-age population vs all adults.
+    columns:
+      - name: survey_year
+        data_tests: [unique, not_null]

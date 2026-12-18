@@ -1,0 +1,139 @@
+# Gold layer contract shared by all three stacks.
+#
+# Generated from the dbt/Postgres reference build (the first stack to go green),
+# then treated as the spec the Fabric and Databricks notebooks must match.
+#
+# Conventions
+#   types       logical types; Postgres numeric(18,4) == Spark decimal(18,4),
+#               smallint/int/bigint/string/boolean map 1:1.
+#   rounding    every decimal is computed in double precision and rounded
+#               HALF_UP to 4 places at the very end.
+#   keys        the grain; scripts/compare_gold_outputs.py sorts and joins on these.
+#   north_star  gold_kpi_scorecard.persons_per_housing_unit
+version: 1
+north_star:
+  table: gold_kpi_scorecard
+  column: persons_per_housing_unit
+  definition: total population / total housing units
+tolerance: 0.0001   # max abs diff allowed between stacks on decimal columns
+tables:
+  gold_kpi_scorecard:
+    keys: [survey_year]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: persons_per_housing_unit, type: "decimal(18,4)"}
+      - {name: persons_per_housing_unit_yoy_change, type: "decimal(18,4)"}
+      - {name: total_population, type: "bigint"}
+      - {name: population_yoy_pct, type: "decimal(18,4)"}
+      - {name: total_housing_units, type: "bigint"}
+      - {name: housing_units_yoy_pct, type: "decimal(18,4)"}
+      - {name: median_age, type: "decimal(18,4)"}
+      - {name: sex_ratio_males_per_100_females, type: "decimal(18,4)"}
+      - {name: working_age_population_18_64, type: "bigint"}
+      - {name: youth_dependency_ratio, type: "decimal(18,4)"}
+      - {name: old_age_dependency_ratio, type: "decimal(18,4)"}
+      - {name: total_dependency_ratio, type: "decimal(18,4)"}
+      - {name: aging_index, type: "decimal(18,4)"}
+      - {name: hispanic_share_pct, type: "decimal(18,4)"}
+      - {name: diversity_index, type: "decimal(18,4)"}
+      - {name: citizen_voting_age_population, type: "bigint"}
+      - {name: cvap_share_of_adults_pct, type: "decimal(18,4)"}
+  gold_population_housing_trend:
+    keys: [survey_year]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: base_year, type: "smallint"}
+      - {name: total_population, type: "bigint"}
+      - {name: population_yoy_change, type: "bigint"}
+      - {name: population_yoy_pct, type: "decimal(18,4)"}
+      - {name: population_index, type: "decimal(18,4)"}
+      - {name: population_cagr_pct, type: "decimal(18,4)"}
+      - {name: total_housing_units, type: "bigint"}
+      - {name: housing_units_yoy_change, type: "bigint"}
+      - {name: housing_units_yoy_pct, type: "decimal(18,4)"}
+      - {name: housing_units_index, type: "decimal(18,4)"}
+      - {name: housing_units_cagr_pct, type: "decimal(18,4)"}
+      - {name: housing_gap_pp, type: "decimal(18,4)"}
+      - {name: persons_per_housing_unit, type: "decimal(18,4)"}
+  gold_age_structure_trend:
+    keys: [survey_year, measure_code]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: measure_code, type: "string"}
+      - {name: age_band, type: "string"}
+      - {name: age_min, type: "smallint"}
+      - {name: age_max, type: "smallint"}
+      - {name: life_stage, type: "string"}
+      - {name: sort_order, type: "int"}
+      - {name: population, type: "bigint"}
+      - {name: moe, type: "bigint"}
+      - {name: share_of_population_pct, type: "decimal(18,4)"}
+      - {name: share_pp_change_yoy, type: "decimal(18,4)"}
+      - {name: population_yoy_pct, type: "decimal(18,4)"}
+  gold_race_ethnicity_trend:
+    keys: [survey_year, measure_code]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: base_year, type: "smallint"}
+      - {name: measure_code, type: "string"}
+      - {name: group_label, type: "string"}
+      - {name: sort_order, type: "int"}
+      - {name: population, type: "bigint"}
+      - {name: moe, type: "bigint"}
+      - {name: share_pct, type: "decimal(18,4)"}
+      - {name: share_pp_change_yoy, type: "decimal(18,4)"}
+      - {name: population_yoy_pct, type: "decimal(18,4)"}
+      - {name: population_cagr_pct, type: "decimal(18,4)"}
+  gold_diversity_index_trend:
+    keys: [survey_year]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: group_count, type: "int"}
+      - {name: population_covered, type: "bigint"}
+      - {name: diversity_index, type: "decimal(18,4)"}
+      - {name: diversity_index_yoy_change, type: "decimal(18,4)"}
+      - {name: effective_number_of_groups, type: "decimal(18,4)"}
+      - {name: largest_group_code, type: "string"}
+      - {name: largest_group_share_pct, type: "decimal(18,4)"}
+  gold_detailed_origin_growth:
+    keys: [survey_year, measure_code]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: measure_code, type: "string"}
+      - {name: group_label, type: "string"}
+      - {name: parent_group, type: "string"}
+      - {name: population, type: "bigint"}
+      - {name: moe, type: "bigint"}
+      - {name: prior_year_population, type: "bigint"}
+      - {name: prior_year_moe, type: "bigint"}
+      - {name: yoy_change, type: "bigint"}
+      - {name: yoy_pct, type: "decimal(18,4)"}
+      - {name: change_moe_90, type: "decimal(18,4)"}
+      - {name: z_score, type: "decimal(18,4)"}
+      - {name: is_significant_90, type: "boolean"}
+      - {name: growth_rank, type: "int"}
+  gold_sex_ratio_trend:
+    keys: [survey_year, population_segment]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: population_segment, type: "string"}
+      - {name: segment_sort, type: "int"}
+      - {name: males, type: "bigint"}
+      - {name: females, type: "bigint"}
+      - {name: sex_ratio_published, type: "decimal(18,4)"}
+      - {name: sex_ratio_computed, type: "decimal(18,4)"}
+      - {name: female_share_pct, type: "decimal(18,4)"}
+      - {name: sex_ratio_yoy_change, type: "decimal(18,4)"}
+  gold_voting_age_citizen_trend:
+    keys: [survey_year]
+    columns:
+      - {name: survey_year, type: "smallint"}
+      - {name: cvap_total, type: "bigint"}
+      - {name: cvap_male, type: "bigint"}
+      - {name: cvap_female, type: "bigint"}
+      - {name: adult_population_18_plus, type: "bigint"}
+      - {name: non_citizen_adults_est, type: "bigint"}
+      - {name: cvap_share_of_adults_pct, type: "decimal(18,4)"}
+      - {name: cvap_female_share_pct, type: "decimal(18,4)"}
+      - {name: cvap_yoy_change, type: "bigint"}
+      - {name: cvap_yoy_pct, type: "decimal(18,4)"}
